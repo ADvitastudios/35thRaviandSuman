@@ -1405,7 +1405,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     D. संगीत महल (ग्रामोफ़ोन — उपयोगकर्ता नियंत्रण, बिना ऑटोप्ले)
+     D. संगीत महल (डिफ़ॉल्ट हल्की व खुशमिज़ाज भारतीय धुन — राग भूपाली व देश)
      ------------------------------------------------------------------------ */
   const playlist = Array.isArray(cfg.musicPlaylist) ? cfg.musicPlaylist : [];
   const gramophoneVisual = document.getElementById('gramophoneVisual');
@@ -1417,49 +1417,230 @@
   const prevTrackBtn = document.getElementById('prevTrackBtn');
   const nextTrackBtn = document.getElementById('nextTrackBtn');
   const playlistList = document.getElementById('playlistList');
+  const floatingMusicBtn = document.getElementById('floatingMusicBtn');
+  const floatingMusicLabel = document.getElementById('floatingMusicLabel');
 
+  const autoPlayEnabled = cfg.musicAutoPlay !== false;
   let currentTrackIdx = 0;
   let isPlaying = false;
+  let userPaused = false;
+  let waitingForGesture = false;
+
   const audioEl = new Audio();
+  audioEl.volume = 0.22;
+
   let ambientCtx = null;
+  let ambientMaster = null;
+  let droneNodes = [];
   let ambientTimer = null;
+
+  const INDIAN_MELODIES = {
+    bhupali: {
+      tempoMs: 620,
+      drone: [146.83, 220.0, 293.66],
+      // Joyful Raga Bhupali phrases (D4 E4 F#4 A4 B4 D5 E5 F#5 + low A3 B3)
+      notes: [
+        293.66, 329.63, 369.99, 440.0, 493.88, 440.0, 369.99, 329.63,
+        369.99, 440.0, 493.88, 587.33, 659.25, 587.33, 493.88, 440.0,
+        587.33, 493.88, 440.0, 369.99, 440.0, 369.99, 329.63, 293.66,
+        246.94, 293.66, 329.63, 369.99, 440.0, 369.99, 293.66, null
+      ]
+    },
+    desh: {
+      tempoMs: 590,
+      drone: [146.83, 220.0, 293.66],
+      // Bright happy Raga Desh / Bilawal celebratory phrases
+      notes: [
+        293.66, 329.63, 392.0, 440.0, 554.37, 587.33, 523.25, 493.88,
+        440.0, 392.0, 329.63, 293.66, 329.63, 392.0, 440.0, null,
+        440.0, 493.88, 587.33, 659.25, 587.33, 523.25, 493.88, 440.0,
+        392.0, 440.0, 369.99, 329.63, 293.66, 329.63, 293.66, null
+      ]
+    }
+  };
+
+  function teardownDrone() {
+    droneNodes.forEach(function (n) {
+      try {
+        n.stop();
+        n.disconnect();
+      } catch (_e) {}
+    });
+    droneNodes = [];
+  }
 
   function stopAmbientChime() {
     clearInterval(ambientTimer);
     ambientTimer = null;
-    if (ambientCtx && ambientCtx.state === 'running') {
-      ambientCtx.suspend().catch(function () {});
+    if (ambientCtx && ambientMaster) {
+      const now = ambientCtx.currentTime;
+      try {
+        ambientMaster.gain.cancelScheduledValues(now);
+        ambientMaster.gain.setTargetAtTime(0.0001, now, 0.08);
+      } catch (_e) {}
+    }
+    setTimeout(function () {
+      if (!isPlaying) {
+        teardownDrone();
+        if (ambientCtx && ambientCtx.state === 'running') {
+          ambientCtx.suspend().catch(function () {});
+        }
+      }
+    }, 260);
+  }
+
+  function ensureAudioChain() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+
+    if (!ambientCtx) {
+      ambientCtx = new AudioCtx();
+      ambientMaster = ambientCtx.createGain();
+      ambientMaster.gain.value = 0.0001;
+
+      const warmLowpass = ambientCtx.createBiquadFilter();
+      warmLowpass.type = 'lowpass';
+      warmLowpass.frequency.value = 1420;
+      warmLowpass.Q.value = 0.65;
+
+      // Soft courtyard echo
+      const delay = ambientCtx.createDelay(1.0);
+      delay.delayTime.value = 0.34;
+      const feedback = ambientCtx.createGain();
+      feedback.gain.value = 0.24;
+      const echoFilter = ambientCtx.createBiquadFilter();
+      echoFilter.type = 'lowpass';
+      echoFilter.frequency.value = 920;
+      const wetGain = ambientCtx.createGain();
+      wetGain.gain.value = 0.24;
+
+      ambientMaster.connect(warmLowpass);
+      warmLowpass.connect(ambientCtx.destination);
+
+      warmLowpass.connect(delay);
+      delay.connect(echoFilter);
+      echoFilter.connect(feedback);
+      feedback.connect(delay);
+      echoFilter.connect(wetGain);
+      wetGain.connect(ambientCtx.destination);
+    }
+    return ambientCtx;
+  }
+
+  function startTanpuraDrone(ctx, droneFreqs) {
+    teardownDrone();
+    if (!ctx || !ambientMaster) return;
+
+    const droneFilter = ctx.createBiquadFilter();
+    droneFilter.type = 'lowpass';
+    droneFilter.frequency.value = 460;
+    droneFilter.connect(ambientMaster);
+
+    droneFreqs.forEach(function (freq, i) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = i === 0 ? 'triangle' : 'sine';
+      osc.frequency.value = freq;
+      gain.gain.value = i === 2 ? 0.012 : 0.018;
+      osc.connect(gain);
+      gain.connect(droneFilter);
+      osc.start();
+      droneNodes.push(osc);
+    });
+  }
+
+  function playBansuriAndSantoor(ctx, freq, stepIdx, tempoSec) {
+    if (!ctx || !ambientMaster || !freq) return;
+    const now = ctx.currentTime;
+
+    // 1) Mild Bansuri (bamboo flute) voice with gentle vibrato
+    const fluteOsc = ctx.createOscillator();
+    const fluteOver = ctx.createOscillator();
+    const vibrato = ctx.createOscillator();
+    const vibratoDepth = ctx.createGain();
+    const fluteGain = ctx.createGain();
+
+    fluteOsc.type = 'sine';
+    fluteOsc.frequency.value = freq;
+    fluteOver.type = 'sine';
+    fluteOver.frequency.value = freq * 2;
+
+    vibrato.type = 'sine';
+    vibrato.frequency.value = 4.6;
+    vibratoDepth.gain.value = 2.6;
+    vibrato.connect(vibratoDepth);
+    vibratoDepth.connect(fluteOsc.frequency);
+
+    const overGain = ctx.createGain();
+    overGain.gain.value = 0.14;
+
+    fluteOsc.connect(fluteGain);
+    fluteOver.connect(overGain);
+    overGain.connect(fluteGain);
+    fluteGain.connect(ambientMaster);
+
+    const dur = tempoSec * 1.45;
+    fluteGain.gain.setValueAtTime(0.0001, now);
+    fluteGain.gain.linearRampToValueAtTime(0.095, now + 0.14);
+    fluteGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    fluteOsc.start(now);
+    fluteOver.start(now);
+    vibrato.start(now);
+    fluteOsc.stop(now + dur + 0.05);
+    fluteOver.stop(now + dur + 0.05);
+    vibrato.stop(now + dur + 0.05);
+
+    // 2) Gentle Santoor pluck shimmer on light beats
+    if (stepIdx % 2 === 0) {
+      const pluck = ctx.createOscillator();
+      const pluckGain = ctx.createGain();
+      pluck.type = 'triangle';
+      pluck.frequency.value = freq * 2;
+      pluckGain.gain.setValueAtTime(0.0001, now);
+      pluckGain.gain.linearRampToValueAtTime(0.048, now + 0.018);
+      pluckGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+      pluck.connect(pluckGain);
+      pluckGain.connect(ambientMaster);
+      pluck.start(now);
+      pluck.stop(now + 1.0);
     }
   }
 
   function startAmbientChime() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    if (!ambientCtx) ambientCtx = new AudioCtx();
-    if (ambientCtx.state === 'suspended') ambientCtx.resume().catch(function () {});
+    const ctx = ensureAudioChain();
+    if (!ctx) return Promise.resolve(false);
 
-    const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
-    let step = 0;
+    const track = playlist[currentTrackIdx] || {};
+    const melody = INDIAN_MELODIES[track.mode] || INDIAN_MELODIES.bhupali;
 
-    function playNote() {
-      if (!isPlaying || !ambientCtx) return;
-      const osc = ambientCtx.createOscillator();
-      const gain = ambientCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = notes[step % notes.length];
-      step++;
-      const now = ambientCtx.currentTime;
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.12);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
-      osc.connect(gain);
-      gain.connect(ambientCtx.destination);
-      osc.start(now);
-      osc.stop(now + 1.5);
-    }
+    return ctx.resume().then(function () {
+      if (!isPlaying || ctx.state !== 'running') return false;
 
-    playNote();
-    ambientTimer = setInterval(playNote, 1350);
+      clearInterval(ambientTimer);
+      const now = ctx.currentTime;
+      ambientMaster.gain.cancelScheduledValues(now);
+      ambientMaster.gain.setValueAtTime(0.0001, now);
+      ambientMaster.gain.linearRampToValueAtTime(0.18, now + 1.6);
+
+      startTanpuraDrone(ctx, melody.drone);
+
+      let step = 0;
+      const tempoSec = melody.tempoMs / 1000;
+
+      function tickNote() {
+        if (!isPlaying || !ambientCtx || ambientCtx.state !== 'running') return;
+        const f = melody.notes[step % melody.notes.length];
+        if (f) playBansuriAndSantoor(ambientCtx, f, step, tempoSec);
+        step++;
+      }
+
+      tickNote();
+      ambientTimer = setInterval(tickNote, melody.tempoMs);
+      return true;
+    }).catch(function () {
+      return false;
+    });
   }
 
   function updatePlayerUI() {
@@ -1467,8 +1648,22 @@
     if (trackTitleHi) trackTitleHi.textContent = track.title;
     if (trackArtist) trackArtist.textContent = track.artist || '';
     if (gramophoneVisual) gramophoneVisual.classList.toggle('is-playing', isPlaying);
-    if (musicStateLabel) musicStateLabel.textContent = isPlaying ? 'अभी बज रहा है' : 'विराम • बजाने के लिए तैयार';
+    if (musicStateLabel) {
+      musicStateLabel.textContent = isPlaying
+        ? 'अभी बज रहा है • सौम्य भारतीय धुन'
+        : (waitingForGesture ? 'स्पर्श करते ही धुन शुरू होगी' : 'विराम • बजाने के लिए तैयार');
+    }
     if (playPauseLabel) playPauseLabel.textContent = isPlaying ? 'रोकें' : 'धुन बजाएँ';
+
+    if (floatingMusicBtn) {
+      floatingMusicBtn.classList.toggle('is-playing', isPlaying);
+      floatingMusicBtn.setAttribute('aria-pressed', String(isPlaying));
+      if (floatingMusicLabel) {
+        floatingMusicLabel.textContent = isPlaying
+          ? 'मधुर संगीत'
+          : (waitingForGesture ? 'संगीत सुनें' : 'संगीत बंद');
+      }
+    }
 
     if (playlistList) {
       playlistList.replaceChildren();
@@ -1479,11 +1674,12 @@
         b.textContent = (i + 1) + '. ' + t.title;
         b.addEventListener('click', function () {
           currentTrackIdx = i;
+          userPaused = false;
           if (isPlaying) {
-            pauseMusic();
+            pauseMusic(false);
             playMusic();
           } else {
-            updatePlayerUI();
+            playMusic();
           }
         });
         playlistList.appendChild(b);
@@ -1493,39 +1689,56 @@
 
   function playMusic() {
     const track = playlist[currentTrackIdx];
+    userPaused = false;
     isPlaying = true;
+    waitingForGesture = false;
+
     if (track && track.src) {
       stopAmbientChime();
       audioEl.src = track.src;
-      audioEl.play().catch(function () {
-        startAmbientChime();
+      audioEl.play().then(function () {
+        updatePlayerUI();
+      }).catch(function () {
+        isPlaying = false;
+        waitingForGesture = true;
+        updatePlayerUI();
       });
     } else {
       audioEl.pause();
-      startAmbientChime();
+      startAmbientChime().then(function (started) {
+        if (!started && !userPaused) {
+          isPlaying = false;
+          waitingForGesture = true;
+        }
+        updatePlayerUI();
+      });
     }
     updatePlayerUI();
   }
 
-  function pauseMusic() {
+  function pauseMusic(byUser) {
+    if (byUser !== false) userPaused = true;
+    waitingForGesture = false;
     isPlaying = false;
     audioEl.pause();
     stopAmbientChime();
     updatePlayerUI();
   }
 
-  if (playPauseBtn) {
-    playPauseBtn.addEventListener('click', function () {
-      if (isPlaying) pauseMusic();
-      else playMusic();
-    });
+  function toggleMusic() {
+    if (isPlaying) pauseMusic(true);
+    else playMusic();
   }
+
+  if (playPauseBtn) playPauseBtn.addEventListener('click', toggleMusic);
+  if (floatingMusicBtn) floatingMusicBtn.addEventListener('click', toggleMusic);
+
   if (prevTrackBtn) {
     prevTrackBtn.addEventListener('click', function () {
       if (playlist.length === 0) return;
       currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length;
       if (isPlaying) {
-        pauseMusic();
+        pauseMusic(false);
         playMusic();
       } else {
         updatePlayerUI();
@@ -1537,7 +1750,7 @@
       if (playlist.length === 0) return;
       currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
       if (isPlaying) {
-        pauseMusic();
+        pauseMusic(false);
         playMusic();
       } else {
         updatePlayerUI();
@@ -1551,7 +1764,29 @@
     }
   });
 
-  updatePlayerUI();
+  // Autoplay by default + seamless unlock on first user interaction if browser blocks unmuted autoplay
+  function handleFirstGestureUnlock(e) {
+    if (userPaused || isPlaying) return;
+    if (e.target && e.target.closest && e.target.closest('#floatingMusicBtn, #playPauseBtn')) return;
+    playMusic();
+  }
+
+  if (autoPlayEnabled) {
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, handleFirstGestureUnlock, { passive: true });
+    });
+    playMusic();
+  } else {
+    updatePlayerUI();
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && isPlaying) {
+      pauseMusic(false);
+    } else if (!document.hidden && autoPlayEnabled && !userPaused && !isPlaying) {
+      playMusic();
+    }
+  });
 
   /* ------------------------------------------------------------------------
      8. चलता हुआ फोटो कोलाज और मिनिमलिस्टिक बैकग्राउंड स्लाइडशो (100+ तस्वीरें)

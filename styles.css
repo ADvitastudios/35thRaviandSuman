@@ -203,6 +203,73 @@ main,
   color: var(--gold-300);
 }
 
+/* Floating Background Music Pill */
+.floating-music-pill {
+  position: fixed;
+  left: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold-strong);
+  background: rgba(24, 37, 77, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--gold-100);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(17, 27, 58, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-royal), border-color 0.25s ease;
+}
+
+.floating-music-pill:hover {
+  transform: translateY(-2px);
+}
+
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+}
+
+.music-bars span {
+  width: 2.5px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--gold-300);
+  transition: height 0.2s ease, opacity 0.2s ease;
+  opacity: 0.65;
+}
+
+.floating-music-pill.is-playing .music-bars span {
+  opacity: 1;
+  animation: musicEqualizer 1.1s ease-in-out infinite;
+}
+
+.floating-music-pill.is-playing .music-bars span:nth-child(2) {
+  animation-delay: -0.35s;
+}
+
+.floating-music-pill.is-playing .music-bars span:nth-child(3) {
+  animation-delay: -0.7s;
+}
+
+@keyframes musicEqualizer {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 13px;
+  }
+}
+
 /* ==========================================================================
    Header & Mobile Drawer
    ========================================================================== */
