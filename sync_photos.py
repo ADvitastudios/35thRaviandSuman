@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.parse
 from pathlib import Path
 
 SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
@@ -29,9 +30,10 @@ def collect_folder(folder: Path, rel_prefix: str, title_prefix: str, default_cap
     )
     entries = []
     for idx, file_path in enumerate(files, start=1):
+        encoded_name = urllib.parse.quote(file_path.name)
         entries.append(
             {
-                "src": f"{rel_prefix}/{file_path.name}",
+                "src": f"{rel_prefix}/{encoded_name}",
                 "title": f"{title_prefix} #{idx}",
                 "caption": default_caption,
             }
@@ -61,13 +63,24 @@ def main() -> None:
         "सुमन जी",
         "मुख्य द्वार • दायाँ स्लाइडशो",
     )
+    wedding_2025_entries = collect_folder(
+        root / "assets" / "wedding-2025",
+        "./assets/wedding-2025",
+        "रजत व स्वाति • 17 मई 2025",
+        "17 मई 2025 — रजत और स्वाति के शुभ विवाह की एक प्यारी याद।",
+    )
+    wedding_card_entries = collect_folder(
+        root / "assets" / "wedding-card",
+        "./assets/wedding-card",
+        "मूल निमंत्रण पत्र (1991)",
+        "2 दिसम्बर 1991 — रवि भूषण जी एवं सुमन जी का मूल विवाह निमंत्रण पत्र।",
+    )
 
     banner = (
         "/* ==========================================================================\n"
         "   शाही दास्तान — स्वतः तैयार फोटो सूची (Auto-generated Photo Manifest)\n"
-        f"   कोलाज: {len(collage_entries)} | दूल्हा (बाएँ): {len(groom_entries)} | दुल्हन (दाएँ): {len(bride_entries)}\n"
-        "   तस्वीरें ./assets/photos/, ./assets/groom/, ./assets/bride/ में डालकर\n"
-        "   sync-photos.command चलाएँ।\n"
+        f"   कोलाज: {len(collage_entries)} | दूल्हा: {len(groom_entries)} | दुल्हन: {len(bride_entries)} | 17 मई 2025: {len(wedding_2025_entries)} | निमंत्रण कार्ड: {len(wedding_card_entries)}\n"
+        "   तस्वीरें ./assets/ के फोल्डरों में डालकर sync-photos.command चलाएँ।\n"
         "   ========================================================================== */\n\n"
     )
     payload = (
@@ -75,10 +88,12 @@ def main() -> None:
         f"window.SHAHI_PHOTOS = {json.dumps(collage_entries, ensure_ascii=False, indent=2)};\n"
         f"window.SHAHI_GROOM_PHOTOS = {json.dumps(groom_entries, ensure_ascii=False, indent=2)};\n"
         f"window.SHAHI_BRIDE_PHOTOS = {json.dumps(bride_entries, ensure_ascii=False, indent=2)};\n"
+        f"window.SHAHI_WEDDING_2025_PHOTOS = {json.dumps(wedding_2025_entries, ensure_ascii=False, indent=2)};\n"
+        f"window.SHAHI_WEDDING_CARD_PHOTOS = {json.dumps(wedding_card_entries, ensure_ascii=False, indent=2)};\n"
     )
     manifest_path.write_text(payload, encoding="utf-8")
     print(
-        f"Synced collage={len(collage_entries)}, groom={len(groom_entries)}, bride={len(bride_entries)} into {manifest_path.name}"
+        f"Synced collage={len(collage_entries)}, groom={len(groom_entries)}, bride={len(bride_entries)}, wedding2025={len(wedding_2025_entries)}, weddingCard={len(wedding_card_entries)} into {manifest_path.name}"
     )
 
 

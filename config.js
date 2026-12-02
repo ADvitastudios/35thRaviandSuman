@@ -17,14 +17,12 @@ window.SHAHI_CONFIG = {
   },
 
   /* मूल शादी का कार्ड ("शुरुआत का वो निमंत्रण")
-     असली स्कैन या फोटो './assets/wedding-card.jpg' पर रखें और नीचे imagePath में लिखें। */
+     मूल कार्ड की दोनों तस्वीरें './assets/wedding-card/' फोल्डर में रखकर
+     sync-photos.command चलाएँ, या नीचे imagePaths में पथ लिखें। */
   weddingCard: {
-    imagePath: '',
+    imagePaths: [],
     imageAlt: 'रवि भूषण गर्ग और सुमन गर्ग का 2 दिसम्बर 1991 का असली शादी का कार्ड',
-    captionLine: 'यहीं से इस खूबसूरत सफ़र की शुरुआत हुई थी।',
-    transcriptionTitle: 'शादी के कार्ड में क्या लिखा है',
-    transcriptionText:
-      'जब आप असली शादी के कार्ड की लिखावट जोड़ना चाहें, तो उसे config.js में यहाँ लिख सकते हैं।'
+    captionLine: 'यहीं से इस खूबसूरत सफ़र की शुरुआत हुई थी।'
   },
 
   /* यादों की झरोखा गैलरी
@@ -233,6 +231,13 @@ window.SHAHI_CONFIG = {
      या नीचे photos सूची में सीधे पथ जोड़ें। */
   memoryCollage: {
     backgroundSlideIntervalMs: 6500,
+    photos: []
+  },
+
+  /* 17 मई 2025 — रजत और स्वाति का शुभ विवाह (मिनिमलिस्टिक स्लाइडशो)
+     तस्वीरें ./assets/wedding-2025/ फोल्डर में रखकर sync-photos.command चलाएँ। */
+  wedding2025Slideshow: {
+    intervalMs: 5500,
     photos: []
   }
 };

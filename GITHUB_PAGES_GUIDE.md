@@ -20,12 +20,13 @@ This website is 100% static (`index.html`, `config.js`, `styles.css`, `script.js
 All content, media paths, quiz answers, songs, and family messages live in **`config.js`**:
 
 1. **Original 1991 Wedding Card ("शुरुआत का वो निमंत्रण"):**
-   - Place your real scan in `assets/wedding-card.jpg` (never replaced with AI art).
-   - Set `weddingCard.imagePath: './assets/wedding-card.jpg'` and add the text inside `weddingCard.transcriptionText`.
-2. **100+ Family Photos, Running Collage & Main Gate Slideshow:**
+   - Place both images of your original 1991 wedding card inside `assets/wedding-card/`.
+   - Double-click **`sync-photos.command`** (or run `python3 sync_photos.py`).
+2. **100+ Family Photos, Running Collage, Main Gate & May 17 2025 Slideshows:**
    - **Main Gate Connected Slideshow:** Drop Groom photos in `assets/groom/` (left side) and Bride photos in `assets/bride/` (right side).
    - **Running Collage & Background Slideshow:** Drop all ~100 family photos (`.jpg`, `.jpeg`, `.png`, `.webp`) inside `assets/photos/`.
-   - Double-click **`sync-photos.command`** (or run `python3 sync_photos.py` in Terminal) — this automatically updates `photos-manifest.js` for the Main Gate duo slideshow, the 3-lane running collage, and the ambient background slideshow.
+   - **May 17, 2025 Wedding Spotlight:** Drop Rajat & Swati wedding photos inside `assets/wedding-2025/`.
+   - Double-click **`sync-photos.command`** (or run `python3 sync_photos.py` in Terminal) — this automatically updates `photos-manifest.js` for all slideshows and the running collage.
    - To also customize the 4 featured Jharokha story cards or "Guess the Year", update `gallery[i].imagePath` and `guessTheYear.imagePath` + `guessTheYear.correctYear` in `config.js`.
 3. **Couple Quiz & Memories:**
    - Set `answerIndex` (0, 1, or 2) and `explanationHi` / `explanationEn` for each question in `quiz`.

@@ -145,36 +145,26 @@
          1. मुख्य द्वार
          ==================================================================== -->
     <section class="hero palace-section" id="main-gate">
-      <!-- Minimalistic Connected Groom (Left) & Bride (Right) Background Slideshow -->
-      <div class="hero-duo-slideshow" id="heroDuoSlideshow" aria-hidden="true">
-        <div class="hero-duo-half hero-duo-groom">
-          <div class="hero-duo-layer is-active" id="groomSlideA"></div>
-          <div class="hero-duo-layer" id="groomSlideB"></div>
-        </div>
-        <div class="hero-duo-half hero-duo-bride">
-          <div class="hero-duo-layer is-active" id="brideSlideA"></div>
-          <div class="hero-duo-layer" id="brideSlideB"></div>
-        </div>
-        <div class="hero-duo-bridge">
-          <svg class="hero-duo-thread" viewBox="0 0 1200 420" preserveAspectRatio="none">
-            <path
-              d="M 180 265 Q 420 120, 600 205 T 1020 265"
-              fill="none"
-              stroke="url(#duoThreadGrad)"
-              stroke-width="1.3"
-              stroke-dasharray="4 6"
-            />
-            <defs>
-              <linearGradient id="duoThreadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="rgba(244,220,150,0)" />
-                <stop offset="30%" stop-color="rgba(244,220,150,0.42)" />
-                <stop offset="50%" stop-color="rgba(255,248,225,0.75)" />
-                <stop offset="70%" stop-color="rgba(240,162,142,0.42)" />
-                <stop offset="100%" stop-color="rgba(240,162,142,0)" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
+      <!-- Subtle Connected Backdrop Thread & Glow -->
+      <div class="hero-duo-bridge" aria-hidden="true">
+        <svg class="hero-duo-thread" viewBox="0 0 1200 420" preserveAspectRatio="none">
+          <path
+            d="M 110 250 Q 380 110, 600 205 T 1090 250"
+            fill="none"
+            stroke="url(#duoThreadGrad)"
+            stroke-width="1.4"
+            stroke-dasharray="4 6"
+          />
+          <defs>
+            <linearGradient id="duoThreadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(244,220,150,0)" />
+              <stop offset="25%" stop-color="rgba(244,220,150,0.48)" />
+              <stop offset="50%" stop-color="rgba(255,248,225,0.8)" />
+              <stop offset="75%" stop-color="rgba(240,162,142,0.48)" />
+              <stop offset="100%" stop-color="rgba(240,162,142,0)" />
+            </linearGradient>
+          </defs>
+        </svg>
       </div>
 
       <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
@@ -218,90 +208,105 @@
         </button>
       </div>
 
-      <div class="container hero-content">
-        <div class="mehrab-frame reveal-hero">
-          <div class="mehrab-arch-top" aria-hidden="true">
-            <svg viewBox="0 0 760 96" preserveAspectRatio="none">
-              <path
-                d="M10 95 C10 55, 85 45, 140 50 C205 56, 260 22, 320 18 C345 16, 368 6, 380 2 C392 6, 415 16, 440 18 C500 22, 555 56, 620 50 C675 45, 750 55, 750 95"
-                fill="none"
-                stroke="url(#archGold)"
-                stroke-width="2"
-              />
-              <path
-                d="M30 95 C30 62, 95 53, 148 58 C210 64, 265 32, 325 28 C348 26, 368 17, 380 12 C392 17, 412 26, 435 28 C495 32, 550 64, 612 58 C665 53, 730 62, 730 95"
-                fill="none"
-                stroke="rgba(232,201,123,0.38)"
-                stroke-width="1"
-              />
-              <defs>
-                <linearGradient id="archGold" x1="0" y1="0" x2="760" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="rgba(232,201,123,0.2)" />
-                  <stop offset="50%" stop-color="#f7e6b7" />
-                  <stop offset="100%" stop-color="rgba(232,201,123,0.2)" />
-                </linearGradient>
-              </defs>
-            </svg>
+      <div class="hero-content hero-content-wide">
+        <div class="hero-stage-grid" id="heroDuoSlideshow">
+          <!-- Left: Groom Minimalistic Slideshow -->
+          <div class="hero-duo-panel hero-duo-groom" aria-hidden="true">
+            <div class="hero-duo-layer is-active" id="groomSlideA"></div>
+            <div class="hero-duo-layer" id="groomSlideB"></div>
           </div>
 
-          <div class="palace-identity-tag">
-            <span>मुख्य द्वार • आपका स्वागत है</span>
-          </div>
-
-          <h2 class="hero-hindi-banner">35 साल का प्यारा साथ — हमारी कहानी</h2>
-
-          <div class="hero-crest-row">
-            <span class="crest-wing" aria-hidden="true"></span>
-            <div class="crest-mandala-wrap">
-              <svg class="crest-mandala-svg" viewBox="0 0 120 120" aria-hidden="true">
-                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(247,230,183,0.55)" stroke-width="1.2" stroke-dasharray="4 4" />
-                <path d="M60 6 L66 20 L60 28 L54 20 Z M60 114 L66 100 L60 92 L54 100 Z M6 60 L20 54 L28 60 L20 66 Z M114 60 L100 54 L92 60 L100 66 Z" fill="rgba(232,201,123,0.55)" />
-                <path d="M22 22 L34 28 L38 38 L28 34 Z M98 22 L86 28 L82 38 L92 34 Z M22 98 L34 92 L38 82 L28 86 Z M98 98 L86 92 L82 82 L92 86 Z" fill="rgba(236,155,135,0.6)" />
+          <!-- Center: Welcome Box -->
+          <div class="mehrab-frame reveal-hero">
+            <div class="mehrab-arch-top" aria-hidden="true">
+              <svg viewBox="0 0 760 96" preserveAspectRatio="none">
+                <path
+                  d="M10 95 C10 55, 85 45, 140 50 C205 56, 260 22, 320 18 C345 16, 368 6, 380 2 C392 6, 415 16, 440 18 C500 22, 555 56, 620 50 C675 45, 750 55, 750 95"
+                  fill="none"
+                  stroke="url(#archGold)"
+                  stroke-width="2"
+                />
+                <path
+                  d="M30 95 C30 62, 95 53, 148 58 C210 64, 265 32, 325 28 C348 26, 368 17, 380 12 C392 17, 412 26, 435 28 C495 32, 550 64, 612 58 C665 53, 730 62, 730 95"
+                  fill="none"
+                  stroke="rgba(232,201,123,0.38)"
+                  stroke-width="1"
+                />
+                <defs>
+                  <linearGradient id="archGold" x1="0" y1="0" x2="760" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="rgba(232,201,123,0.2)" />
+                    <stop offset="50%" stop-color="#f7e6b7" />
+                    <stop offset="100%" stop-color="rgba(232,201,123,0.2)" />
+                  </linearGradient>
+                </defs>
               </svg>
-              <button
-                type="button"
-                class="crest-medallion crest-spark-btn"
-                id="heroSparkBtn"
-                aria-label="उत्सव की सुनहरी आतिशबाज़ी चलाएँ"
-                title="स्पर्श करें ✨"
-              >35</button>
             </div>
-            <span class="crest-wing" aria-hidden="true"></span>
+
+            <div class="palace-identity-tag">
+              <span>मुख्य द्वार • आपका स्वागत है</span>
+            </div>
+
+            <h2 class="hero-hindi-banner">35 साल का प्यारा साथ — हमारी कहानी</h2>
+
+            <div class="hero-crest-row">
+              <span class="crest-wing" aria-hidden="true"></span>
+              <div class="crest-mandala-wrap">
+                <svg class="crest-mandala-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(247,230,183,0.55)" stroke-width="1.2" stroke-dasharray="4 4" />
+                  <path d="M60 6 L66 20 L60 28 L54 20 Z M60 114 L66 100 L60 92 L54 100 Z M6 60 L20 54 L28 60 L20 66 Z M114 60 L100 54 L92 60 L100 66 Z" fill="rgba(232,201,123,0.55)" />
+                  <path d="M22 22 L34 28 L38 38 L28 34 Z M98 22 L86 28 L82 38 L92 34 Z M22 98 L34 92 L38 82 L28 86 Z M98 98 L86 92 L82 82 L92 86 Z" fill="rgba(236,155,135,0.6)" />
+                </svg>
+                <button
+                  type="button"
+                  class="crest-medallion crest-spark-btn"
+                  id="heroSparkBtn"
+                  aria-label="उत्सव की सुनहरी आतिशबाज़ी चलाएँ"
+                  title="स्पर्श करें ✨"
+                >35</button>
+              </div>
+              <span class="crest-wing" aria-hidden="true"></span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="name-hi">रवि भूषण गर्ग</span>
+              <span class="name-amp">और</span>
+              <span class="name-hi">सुमन गर्ग</span>
+            </h1>
+
+            <div class="hero-date-ribbon">
+              <span>2 दिसम्बर 1991 – 2 दिसम्बर 2026</span>
+              <span class="ribbon-sep" aria-hidden="true">&bull;</span>
+              <span>नरवाना और जींद</span>
+            </div>
+
+            <p class="hero-subtitle-hi">
+              मेहनत, अपनापन और हज़ारों चेहरों की मुस्कान — जींद से नरवाना तक प्यार, भरोसे और खुशियों के
+              35 यादगार साल।
+            </p>
+
+            <div class="anniversary-live-banner" id="anniversaryBanner" aria-live="polite"></div>
+
+            <p class="palace-whisper">
+              ✦ इस पेज पर कुछ प्यारे सरप्राइज़ छिपे हैं... ढूँढकर देखिए! ✦
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#courtyard" class="btn btn-primary">
+                <span>हमारी कहानी देखें</span>
+              </a>
+              <a href="#archives" class="btn btn-secondary">
+                <span>शुरुआत का वो निमंत्रण</span>
+              </a>
+              <button type="button" class="btn btn-spark" id="celebrateSparkBtn">
+                <span>✨ जश्न की आतिशबाज़ी</span>
+              </button>
+            </div>
           </div>
 
-          <h1 class="hero-title">
-            <span class="name-hi">रवि भूषण गर्ग</span>
-            <span class="name-amp">और</span>
-            <span class="name-hi">सुमन गर्ग</span>
-          </h1>
-
-          <div class="hero-date-ribbon">
-            <span>2 दिसम्बर 1991 – 2 दिसम्बर 2026</span>
-            <span class="ribbon-sep" aria-hidden="true">&bull;</span>
-            <span>नरवाना और जींद</span>
-          </div>
-
-          <p class="hero-subtitle-hi">
-            मेहनत, अपनापन और हज़ारों चेहरों की मुस्कान — जींद से नरवाना तक प्यार, भरोसे और खुशियों के
-            35 यादगार साल।
-          </p>
-
-          <div class="anniversary-live-banner" id="anniversaryBanner" aria-live="polite"></div>
-
-          <p class="palace-whisper">
-            ✦ इस पेज पर कुछ प्यारे सरप्राइज़ छिपे हैं... ढूँढकर देखिए! ✦
-          </p>
-
-          <div class="hero-cta-group">
-            <a href="#courtyard" class="btn btn-primary">
-              <span>हमारी कहानी देखें</span>
-            </a>
-            <a href="#archives" class="btn btn-secondary">
-              <span>शुरुआत का वो निमंत्रण</span>
-            </a>
-            <button type="button" class="btn btn-spark" id="celebrateSparkBtn">
-              <span>✨ जश्न की आतिशबाज़ी</span>
-            </button>
+          <!-- Right: Bride Minimalistic Slideshow -->
+          <div class="hero-duo-panel hero-duo-bride" aria-hidden="true">
+            <div class="hero-duo-layer is-active" id="brideSlideA"></div>
+            <div class="hero-duo-layer" id="brideSlideB"></div>
           </div>
         </div>
       </div>
@@ -674,9 +679,10 @@
                 <button type="button" class="btn btn-primary" id="zoomCardBtn">
                   <span>पूर्ण स्क्रीन व ज़ूम देखें</span>
                 </button>
-                <button type="button" class="btn btn-secondary" id="readTranscriptionBtn">
-                  <span>निमंत्रण पाठ पढ़ें</span>
-                </button>
+                <label class="btn btn-secondary" id="weddingCardPreviewLabel" hidden>
+                  <input type="file" id="weddingCardPreviewInput" multiple accept="image/*" hidden />
+                  <span>कार्ड की तस्वीरें प्रीव्यू करें</span>
+                </label>
                 <button
                   type="button"
                   class="palace-hotspot inline-hotspot"
@@ -704,15 +710,15 @@
           </div>
           <h2 class="section-title-hi">एक रिश्ता, हज़ार यादें</h2>
           <p class="section-lead-en">
-            किसी भी झरोखे पर स्पर्श करके उसे बड़ा देखें और उससे जुड़ी याद पढ़ें।
+            हर पल की प्यारी याद — किसी भी तस्वीर पर स्पर्श करके उसे बड़ा देखें।
           </p>
         </div>
 
-        <div class="gallery-grid" id="galleryGrid"></div>
+        <div class="gallery-grid" id="galleryGrid" hidden></div>
       </div>
 
       <!-- Continuous Running Memory Collage (100+ Photos Mosaic) -->
-      <div class="collage-showcase reveal" id="collageShowcase" aria-label="यादों का चलता हुआ कोलाज">
+      <div class="collage-showcase" id="collageShowcase" aria-label="यादों का चलता हुआ कोलाज">
         <div class="container">
           <div class="collage-header">
             <div class="collage-title-group">
@@ -740,6 +746,62 @@
           <div class="collage-lane" data-direction="left" id="collageLane0"></div>
           <div class="collage-lane" data-direction="right" id="collageLane1"></div>
           <div class="collage-lane" data-direction="left" id="collageLane2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4B. 17 मई 2025 — रजत और स्वाति का शुभ विवाह (मिनिमलिस्टिक स्लाइडशो)
+         ==================================================================== -->
+    <section class="section wedding2025-section" id="wedding-2025">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-identity">
+            <span>17 मई 2025 • एक नया प्यारा रिश्ता</span>
+          </div>
+          <h2 class="section-title-hi">रजत और स्वाति का शुभ विवाह</h2>
+          <p class="section-lead-en">
+            परिवार की खुशियों में जुड़ा एक नया सुनहरा अध्याय — हर तस्वीर में दुआएँ और मुस्कान।
+          </p>
+        </div>
+
+        <div class="wedding2025-frame reveal">
+          <div class="wedding2025-stage" id="wedding2025Stage" role="region" aria-label="17 मई 2025 विवाह स्लाइडशो">
+            <div class="wedding2025-slide is-active" id="w25SlideA"></div>
+            <div class="wedding2025-slide" id="w25SlideB"></div>
+
+            <button
+              type="button"
+              class="wedding2025-nav wedding2025-prev"
+              id="w25PrevBtn"
+              aria-label="पिछली विवाह तस्वीर"
+            >&lsaquo;</button>
+            <button
+              type="button"
+              class="wedding2025-nav wedding2025-next"
+              id="w25NextBtn"
+              aria-label="अगली विवाह तस्वीर"
+            >&rsaquo;</button>
+
+            <div class="wedding2025-progress-track" aria-hidden="true">
+              <div class="wedding2025-progress-fill" id="w25ProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="wedding2025-meta-bar">
+            <div class="wedding2025-dots" id="w25Dots"></div>
+            <div class="wedding2025-meta-actions">
+              <span class="wedding2025-counter" id="w25Counter">1 / 3</span>
+              <button type="button" class="collage-ctrl-btn" id="w25ToggleBtn" aria-pressed="false">
+                <span class="ctrl-dot" aria-hidden="true"></span>
+                <span id="w25ToggleLabel">रोकें</span>
+              </button>
+              <label class="collage-ctrl-btn collage-preview-btn" id="w25PreviewLabel" hidden>
+                <input type="file" id="w25PreviewInput" multiple accept="image/*" hidden />
+                <span>विवाह तस्वीरें प्रीव्यू करें</span>
+              </label>
+            </div>
+          </div>
         </div>
       </div>
     </section>

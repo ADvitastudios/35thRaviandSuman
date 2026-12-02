@@ -413,6 +413,7 @@
      35वीं सालगिरह की लाइव उलटी गिनती व उत्सव बैनर (सामान्य अंक 0-9)
      ------------------------------------------------------------------------ */
   const anniversaryBanner = document.getElementById('anniversaryBanner');
+  let lastBannerKey = '';
 
   function updateBanner() {
     if (!anniversaryBanner) return;
@@ -421,10 +422,13 @@
     const target = new Date(2026, 11, 2, 0, 0, 0);
     const wedding = new Date(1991, 11, 2, 0, 0, 0);
 
-    anniversaryBanner.replaceChildren();
-
     if (isDec2) {
       const yrs = now.getFullYear() - 1991;
+      const key = 'dec2-' + yrs;
+      if (key === lastBannerKey) return;
+      lastBannerKey = key;
+
+      anniversaryBanner.replaceChildren();
       const span = document.createElement('span');
       span.className = 'celebrate-today';
       span.textContent = 'आज ' + yrs + 'वीं सालगिरह का शुभ उत्सव है! • 2 दिसम्बर 1991 – ' + now.getFullYear();
@@ -439,7 +443,11 @@
       const h = Math.floor((s % 86400) / 3600);
       const m = Math.floor((s % 3600) / 60);
       const sec = s % 60;
+      const key = 'cd-' + d + '-' + h + '-' + m + '-' + sec;
+      if (key === lastBannerKey) return;
+      lastBannerKey = key;
 
+      anniversaryBanner.replaceChildren();
       const lbl = document.createElement('span');
       lbl.className = 'countdown-label';
       lbl.textContent = '35वीं सालगिरह के शुभारंभ में शेष समय:';
@@ -469,6 +477,11 @@
       anniversaryBanner.appendChild(wrap);
     } else {
       const days = Math.floor((now.getTime() - wedding.getTime()) / 86400000);
+      const key = 'days-' + days;
+      if (key === lastBannerKey) return;
+      lastBannerKey = key;
+
+      anniversaryBanner.replaceChildren();
       const span = document.createElement('span');
       span.className = 'celebrate-today';
       span.textContent = '2 दिसम्बर 1991 से साथ के ' + days.toLocaleString('en-IN') + ' खूबसूरत दिन';
@@ -613,7 +626,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. शुरुआत का वो निमंत्रण (मूल विवाह कार्ड)
+     3. शुरुआत का वो निमंत्रण (मूल विवाह कार्ड — 2 तस्वीरें)
      ------------------------------------------------------------------------ */
   const royalEnvelope = document.getElementById('royalEnvelope');
   const waxSealBtn = document.getElementById('waxSealBtn');
@@ -621,28 +634,114 @@
   const weddingCardFrame = document.getElementById('weddingCardFrame');
   const beginningQuote = document.getElementById('beginningQuote');
   const zoomCardBtn = document.getElementById('zoomCardBtn');
-  const readTranscriptionBtn = document.getElementById('readTranscriptionBtn');
+  const weddingCardPreviewLabel = document.getElementById('weddingCardPreviewLabel');
+  const weddingCardPreviewInput = document.getElementById('weddingCardPreviewInput');
 
   const wc = cfg.weddingCard || {};
   if (beginningQuote && wc.captionLine) beginningQuote.textContent = wc.captionLine;
 
+  let previewCardUrls = [];
+  let previewCardPhotos = [];
+
+  function resolveWeddingCardImages() {
+    if (previewCardPhotos.length > 0) return previewCardPhotos.slice();
+    const out = [];
+    const seen = new Set();
+
+    function pushSrc(entry) {
+      if (!entry) return;
+      const src = typeof entry === 'string' ? entry : (entry.src || entry.imagePath || '');
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      out.push({
+        src: src,
+        label: 'पन्ना ' + (out.length + 1),
+        alt: wc.imageAlt || ('2 दिसम्बर 1991 का मूल विवाह निमंत्रण पत्र — पन्ना ' + (out.length + 1))
+      });
+    }
+
+    if (Array.isArray(window.SHAHI_WEDDING_CARD_PHOTOS)) {
+      window.SHAHI_WEDDING_CARD_PHOTOS.forEach(pushSrc);
+    }
+    if (Array.isArray(wc.imagePaths)) {
+      wc.imagePaths.forEach(pushSrc);
+    }
+    if (wc.imagePath) {
+      pushSrc(wc.imagePath);
+    }
+    return out;
+  }
+
+  function buildWeddingCardLightboxItems(cardImages) {
+    return cardImages.map(function (card, idx) {
+      return {
+        allowZoom: true,
+        title: 'शुरुआत का वो निमंत्रण (2 दिसम्बर 1991) • ' + card.label,
+        caption: wc.captionLine || 'यहीं से इस खूबसूरत सफ़र की शुरुआत हुई थी।',
+        buildMedia: function () {
+          const img = document.createElement('img');
+          img.src = card.src;
+          img.alt = card.alt || ('मूल विवाह निमंत्रण पत्र #' + (idx + 1));
+          return img;
+        }
+      };
+    });
+  }
+
   function renderWeddingCardInsideFrame() {
     if (!weddingCardFrame) return;
     weddingCardFrame.replaceChildren();
+    const cardImages = resolveWeddingCardImages();
 
-    if (wc.imagePath) {
+    if (weddingCardPreviewLabel) {
+      weddingCardPreviewLabel.hidden = cardImages.length > 0;
+    }
+
+    if (cardImages.length >= 2) {
+      const duo = document.createElement('div');
+      duo.className = 'wedding-card-duo';
+      const lbItems = buildWeddingCardLightboxItems(cardImages);
+
+      cardImages.forEach(function (card, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wedding-card-item';
+        btn.setAttribute('aria-label', card.alt);
+
+        const img = document.createElement('img');
+        img.src = card.src;
+        img.alt = card.alt;
+
+        const lbl = document.createElement('span');
+        lbl.className = 'wedding-card-item-label';
+        lbl.textContent = card.label;
+
+        btn.appendChild(img);
+        btn.appendChild(lbl);
+        btn.addEventListener('click', function () {
+          openModal({ items: lbItems, index: idx });
+        });
+        duo.appendChild(btn);
+      });
+      weddingCardFrame.appendChild(duo);
+    } else if (cardImages.length === 1) {
+      const lbItems = buildWeddingCardLightboxItems(cardImages);
       const img = document.createElement('img');
-      img.src = wc.imagePath;
-      img.alt = wc.imageAlt || '2 दिसम्बर 1991 का मूल विवाह निमंत्रण पत्र';
+      img.src = cardImages[0].src;
+      img.alt = cardImages[0].alt;
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', function () {
+        openModal({ items: lbItems, index: 0 });
+      });
       weddingCardFrame.appendChild(img);
     } else {
       const box = document.createElement('div');
       box.className = 'awaiting-scan-box';
       const h4 = document.createElement('h4');
-      h4.textContent = '2 दिसम्बर 1991 के मूल निमंत्रण पत्र का स्थान';
+      h4.textContent = '2 दिसम्बर 1991 के मूल निमंत्रण पत्र (2 तस्वीरें)';
       const p = document.createElement('p');
       p.textContent =
-        'यह स्थान आपके परिवार के असली 1991 विवाह निमंत्रण पत्र की स्कैन/तस्वीर के लिए सुरक्षित है। इसे कभी किसी नकली डिज़ाइन से नहीं बदला जाएगा — जैसे ही आप असली तस्वीर जोड़ेंगे, वह यहाँ दिखाई देगी।';
+        'असली शादी के कार्ड की दोनों तस्वीरें ./assets/wedding-card/ में रखकर sync-photos.command चलाएँ — दोनों पन्ने यहाँ एक साथ दिखेंगे।';
       box.appendChild(h4);
       box.appendChild(p);
       weddingCardFrame.appendChild(box);
@@ -663,34 +762,42 @@
 
   if (zoomCardBtn) {
     zoomCardBtn.addEventListener('click', function () {
-      if (wc.imagePath) {
-        const img = document.createElement('img');
-        img.src = wc.imagePath;
-        img.alt = wc.imageAlt || 'मूल विवाह निमंत्रण पत्र';
+      const cardImages = resolveWeddingCardImages();
+      if (cardImages.length > 0) {
         openModal({
-          mediaNode: img,
-          allowZoom: true,
-          title: 'शुरुआत का वो निमंत्रण (2 दिसम्बर 1991)',
-          caption: wc.captionLine || 'यहीं से इस खूबसूरत सफ़र की शुरुआत हुई थी।'
+          items: buildWeddingCardLightboxItems(cardImages),
+          index: 0
         });
       } else {
         openModal({
           allowZoom: false,
           title: 'शुरुआत का वो निमंत्रण (2 दिसम्बर 1991)',
           caption:
-            'मूल निमंत्रण पत्र की तस्वीर अभी अपलोड नहीं की गई है। जब आप ./assets/wedding-card.jpg में तस्वीर जोड़कर config.js में उसका पथ देंगे, तो यहाँ से उसे पूर्ण स्क्रीन और ज़ूम करके देखा जा सकेगा।'
+            'मूल निमंत्रण पत्र की दोनों तस्वीरें ./assets/wedding-card/ में रखकर sync-photos.command चलाएँ, या नीचे दिए "कार्ड की तस्वीरें प्रीव्यू करें" बटन से तुरंत देखें।'
         });
       }
     });
   }
 
-  if (readTranscriptionBtn) {
-    readTranscriptionBtn.addEventListener('click', function () {
-      openModal({
-        allowZoom: false,
-        title: wc.transcriptionTitle || 'मूल निमंत्रण पत्र का पाठ',
-        caption: wc.transcriptionText || 'निमंत्रण पाठ अभी जोड़ा नहीं गया है।'
+  if (weddingCardPreviewInput) {
+    weddingCardPreviewInput.addEventListener('change', function () {
+      const result = buildLocalPreviewEntries(
+        weddingCardPreviewInput.files,
+        previewCardUrls,
+        'मूल निमंत्रण पत्र',
+        'प्रीव्यू — स्थायी रूप से जोड़ने के लिए तस्वीरें assets/wedding-card/ में रखें'
+      );
+      if (!result) return;
+      previewCardUrls = result.urls;
+      previewCardPhotos = result.entries.map(function (entry, i) {
+        return {
+          src: entry.src,
+          label: 'पन्ना ' + (i + 1),
+          alt: '2 दिसम्बर 1991 का मूल विवाह निमंत्रण पत्र — पन्ना ' + (i + 1)
+        };
       });
+      renderWeddingCardInsideFrame();
+      showToast('मूल निमंत्रण कार्ड की ' + previewCardPhotos.length + ' तस्वीरें जुड़ गईं!');
     });
   }
 
@@ -841,7 +948,12 @@
   }
 
   if (galleryGrid && Array.isArray(cfg.gallery)) {
-    cfg.gallery.forEach(function (item) {
+    const populatedGallery = cfg.gallery.filter(function (item) {
+      return Boolean(item && item.imagePath);
+    });
+    galleryGrid.hidden = populatedGallery.length === 0;
+
+    populatedGallery.forEach(function (item) {
       const fig = document.createElement('figure');
       fig.className = 'jharokha-frame reveal';
       fig.tabIndex = 0;
@@ -850,15 +962,11 @@
       const media = document.createElement('div');
       media.className = 'jharokha-media';
 
-      if (item.imagePath) {
-        const img = document.createElement('img');
-        img.src = item.imagePath;
-        img.alt = item.title;
-        img.loading = 'lazy';
-        media.appendChild(img);
-      } else {
-        media.appendChild(createMotifSvg(item));
-      }
+      const img = document.createElement('img');
+      img.src = item.imagePath;
+      img.alt = item.title;
+      img.loading = 'lazy';
+      media.appendChild(img);
 
       const cap = document.createElement('figcaption');
       const tag = document.createElement('span');
@@ -881,7 +989,7 @@
         const clone = media.firstElementChild ? media.firstElementChild.cloneNode(true) : null;
         openModal({
           mediaNode: clone,
-          allowZoom: Boolean(item.imagePath),
+          allowZoom: true,
           title: item.title,
           caption: item.caption
         });
@@ -2120,4 +2228,285 @@
   }
 
   initMainGateDuoSlideshow();
+
+  /* ------------------------------------------------------------------------
+     10. 17 मई 2025 — रजत और स्वाति का शुभ विवाह (मिनिमलिस्टिक स्लाइडशो)
+     ------------------------------------------------------------------------ */
+  const wedding2025Stage = document.getElementById('wedding2025Stage');
+  const w25SlideA = document.getElementById('w25SlideA');
+  const w25SlideB = document.getElementById('w25SlideB');
+  const w25PrevBtn = document.getElementById('w25PrevBtn');
+  const w25NextBtn = document.getElementById('w25NextBtn');
+  const w25Dots = document.getElementById('w25Dots');
+  const w25Counter = document.getElementById('w25Counter');
+  const w25ProgressFill = document.getElementById('w25ProgressFill');
+  const w25ToggleBtn = document.getElementById('w25ToggleBtn');
+  const w25ToggleLabel = document.getElementById('w25ToggleLabel');
+  const w25PreviewLabel = document.getElementById('w25PreviewLabel');
+  const w25PreviewInput = document.getElementById('w25PreviewInput');
+
+  let w25PreviewUrls = [];
+  let w25PreviewPhotos = [];
+  let w25Timer = null;
+  let w25ActiveIdx = 0;
+  let w25UseLayerA = true;
+  let w25Paused = false;
+  let w25Slides = [];
+
+  const W25_PLACEHOLDERS = [
+    {
+      isPlaceholder: true,
+      date: '17 मई 2025',
+      title: 'रजत और स्वाति का शुभ विवाह',
+      caption: 'परिवार में नए रिश्ते, खुशियों और ढोल-नगाड़ों का पावन दिन।',
+      bg: 'radial-gradient(circle at 30% 30%, rgba(240,162,142,0.22), transparent 55%), linear-gradient(145deg, #1b2b59, #2b2952)'
+    },
+    {
+      isPlaceholder: true,
+      date: '17 मई 2025 • वरमाला एवं आशीर्वाद',
+      title: 'मुस्कान, रीति-रिवाज़ और अपनापन',
+      caption: 'assets/wedding-2025/ में तस्वीरें डालकर sync-photos.command चलाएँ।',
+      bg: 'radial-gradient(circle at 70% 35%, rgba(244,220,150,0.2), transparent 55%), linear-gradient(145deg, #18344b, #1e4b58)'
+    },
+    {
+      isPlaceholder: true,
+      date: '17 मई 2025 • परिवार का जश्न',
+      title: 'दो परिवारों की एक खूबसूरत याद',
+      caption: 'यहाँ हर विवाह तस्वीर आराम से बिना कटे (portrait व landscape दोनों में) दिखेगी।',
+      bg: 'radial-gradient(circle at 50% 45%, rgba(244,220,150,0.18), transparent 60%), linear-gradient(145deg, #272348, #18254d)'
+    }
+  ];
+
+  function collectWedding2025Photos() {
+    if (w25PreviewPhotos.length > 0) return w25PreviewPhotos.slice();
+    const out = [];
+    const seen = new Set();
+    const cfgW25 = cfg.wedding2025Slideshow || {};
+    [window.SHAHI_WEDDING_2025_PHOTOS, cfgW25.photos].forEach(function (arr) {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function (item) {
+        const src = typeof item === 'string' ? item : (item && (item.src || item.imagePath)) || '';
+        if (!src || seen.has(src)) return;
+        seen.add(src);
+        out.push({
+          src: src,
+          title: (typeof item === 'object' && item.title) ? item.title : ('रजत व स्वाति • 17 मई 2025 (#' + (out.length + 1) + ')'),
+          caption: (typeof item === 'object' && item.caption) ? item.caption : '17 मई 2025 — रजत और स्वाति के शुभ विवाह की प्यारी याद।',
+          isPlaceholder: false
+        });
+      });
+    });
+    return out;
+  }
+
+  function renderW25SlideContent(layerEl, item) {
+    if (!layerEl) return;
+    layerEl.replaceChildren();
+    if (item.isPlaceholder) {
+      const box = document.createElement('div');
+      box.className = 'wedding2025-placeholder';
+      box.style.background = item.bg;
+
+      const d = document.createElement('span');
+      d.className = 'wedding2025-placeholder-date';
+      d.textContent = item.date;
+
+      const h = document.createElement('h3');
+      h.textContent = item.title;
+
+      const p = document.createElement('p');
+      p.textContent = item.caption;
+
+      box.appendChild(d);
+      box.appendChild(h);
+      box.appendChild(p);
+      layerEl.appendChild(box);
+      return;
+    }
+
+    const blurImg = document.createElement('img');
+    blurImg.className = 'wedding2025-bg-blur';
+    blurImg.src = item.src;
+    blurImg.alt = '';
+    blurImg.decoding = 'async';
+
+    const fgImg = document.createElement('img');
+    fgImg.className = 'wedding2025-fg-img';
+    fgImg.src = item.src;
+    fgImg.alt = item.title;
+    fgImg.decoding = 'async';
+
+    layerEl.appendChild(blurImg);
+    layerEl.appendChild(fgImg);
+  }
+
+  function updateW25Chrome() {
+    const total = w25Slides.length;
+    if (w25Counter) w25Counter.textContent = (w25ActiveIdx + 1) + ' / ' + total;
+    if (w25ProgressFill && total > 0) {
+      w25ProgressFill.style.width = (((w25ActiveIdx + 1) / total) * 100) + '%';
+    }
+    if (w25Dots) {
+      Array.from(w25Dots.children).forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === w25ActiveIdx);
+        dot.setAttribute('aria-current', i === w25ActiveIdx ? 'true' : 'false');
+      });
+    }
+  }
+
+  function goToW25Slide(nextIdx) {
+    if (!w25SlideA || !w25SlideB || w25Slides.length === 0) return;
+    const total = w25Slides.length;
+    const targetIdx = (nextIdx + total) % total;
+    if (targetIdx === w25ActiveIdx) return;
+
+    w25ActiveIdx = targetIdx;
+    const slideItem = w25Slides[w25ActiveIdx];
+    const incoming = w25UseLayerA ? w25SlideB : w25SlideA;
+    const outgoing = w25UseLayerA ? w25SlideA : w25SlideB;
+
+    function reveal() {
+      incoming.classList.add('is-active');
+      outgoing.classList.remove('is-active');
+      w25UseLayerA = !w25UseLayerA;
+      updateW25Chrome();
+    }
+
+    if (slideItem.isPlaceholder) {
+      renderW25SlideContent(incoming, slideItem);
+      reveal();
+    } else {
+      const pre = new Image();
+      pre.onload = function () {
+        renderW25SlideContent(incoming, slideItem);
+        requestAnimationFrame(reveal);
+      };
+      pre.onerror = function () {};
+      pre.src = slideItem.src;
+    }
+  }
+
+  function restartW25Timer() {
+    clearInterval(w25Timer);
+    if (w25Paused || prefersReducedMotion || w25Slides.length <= 1) return;
+    const ms = Math.max(3200, Number((cfg.wedding2025Slideshow && cfg.wedding2025Slideshow.intervalMs) || 5500));
+    w25Timer = setInterval(function () {
+      if (!document.hidden) goToW25Slide(w25ActiveIdx + 1);
+    }, ms);
+  }
+
+  function initWedding2025Slideshow() {
+    if (!w25SlideA || !w25SlideB) return;
+    const real = collectWedding2025Photos();
+    const hasReal = real.length > 0;
+    w25Slides = hasReal ? real : W25_PLACEHOLDERS;
+    w25ActiveIdx = 0;
+    w25UseLayerA = true;
+
+    if (w25PreviewLabel) w25PreviewLabel.hidden = hasReal;
+
+    w25SlideA.classList.add('is-active');
+    w25SlideB.classList.remove('is-active');
+    renderW25SlideContent(w25SlideA, w25Slides[0]);
+
+    if (w25Dots) {
+      w25Dots.replaceChildren();
+      if (w25Slides.length <= 14) {
+        w25Slides.forEach(function (_item, idx) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'wedding2025-dot' + (idx === 0 ? ' is-active' : '');
+          dot.setAttribute('aria-label', 'तस्वीर ' + (idx + 1));
+          dot.addEventListener('click', function () {
+            goToW25Slide(idx);
+            restartW25Timer();
+          });
+          w25Dots.appendChild(dot);
+        });
+      }
+    }
+
+    updateW25Chrome();
+    restartW25Timer();
+  }
+
+  if (w25PrevBtn) {
+    w25PrevBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      goToW25Slide(w25ActiveIdx - 1);
+      restartW25Timer();
+    });
+  }
+
+  if (w25NextBtn) {
+    w25NextBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      goToW25Slide(w25ActiveIdx + 1);
+      restartW25Timer();
+    });
+  }
+
+  if (w25ToggleBtn) {
+    w25ToggleBtn.addEventListener('click', function () {
+      w25Paused = !w25Paused;
+      w25ToggleBtn.classList.toggle('is-paused', w25Paused);
+      w25ToggleBtn.setAttribute('aria-pressed', String(w25Paused));
+      if (w25ToggleLabel) w25ToggleLabel.textContent = w25Paused ? 'चलाएँ' : 'रोकें';
+      restartW25Timer();
+    });
+  }
+
+  if (wedding2025Stage) {
+    wedding2025Stage.addEventListener('click', function (e) {
+      if (e.target.closest('button')) return;
+      const lightboxItems = w25Slides.map(function (item) {
+        return {
+          allowZoom: !item.isPlaceholder,
+          title: item.title,
+          caption: item.caption,
+          buildMedia: function () {
+            if (item.isPlaceholder) {
+              const ph = document.createElement('div');
+              ph.className = 'wedding2025-placeholder';
+              ph.style.background = item.bg;
+              ph.style.width = 'min(480px, 86vw)';
+              ph.style.height = '300px';
+              const h = document.createElement('h3');
+              h.textContent = item.title;
+              const p = document.createElement('p');
+              p.textContent = item.caption;
+              ph.appendChild(h);
+              ph.appendChild(p);
+              return ph;
+            }
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.title;
+            return img;
+          }
+        };
+      });
+      openModal({ items: lightboxItems, index: w25ActiveIdx });
+    });
+  }
+
+  if (w25PreviewInput) {
+    w25PreviewInput.addEventListener('change', function () {
+      const result = buildLocalPreviewEntries(
+        w25PreviewInput.files,
+        w25PreviewUrls,
+        'रजत व स्वाति • 17 मई 2025',
+        'विवाह प्रीव्यू — स्थायी रूप से जोड़ने के लिए तस्वीरें assets/wedding-2025/ में रखें'
+      );
+      if (!result) return;
+      w25PreviewUrls = result.urls;
+      w25PreviewPhotos = result.entries.map(function (entry) {
+        return { src: entry.src, title: entry.title, caption: entry.caption, isPlaceholder: false };
+      });
+      initWedding2025Slideshow();
+      showToast('17 मई 2025 विवाह स्लाइडशो में ' + w25PreviewPhotos.length + ' तस्वीरें जुड़ गईं!');
+    });
+  }
+
+  initWedding2025Slideshow();
 })();
