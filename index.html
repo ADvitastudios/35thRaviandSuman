@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b18" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <title>शाही दास्तान | 35 साल का साथ — श्री रवि भूषण गर्ग एवं श्रीमती सुमन गर्ग</title>
+  <meta
+    name="description"
+    content="शाही दास्तान — श्री रवि भूषण गर्ग एवं श्रीमती सुमन गर्ग के 35 वर्षों के पावन साथ (2 दिसम्बर 1991 – 2 दिसम्बर 2026) का भव्य उत्सव। नरवाना एवं जींद।"
+  />
+
+  <!-- Open Graph / WhatsApp / Social App Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="शाही दास्तान — 35 साल का साथ | श्री रवि भूषण गर्ग एवं श्रीमती सुमन गर्ग" />
+  <meta
+    property="og:description"
+    content="2 दिसम्बर 1991 – 2 दिसम्बर 2026 • जींद से नरवाना तक 35 वर्षों की अनमोल यादें, सम्मान और स्नेह।"
+  />
+  <meta property="og:image" content="./assets/favicon.svg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="शाही दास्तान — 35 साल का साथ | श्री रवि भूषण गर्ग एवं श्रीमती सुमन गर्ग" />
+  <meta
+    name="twitter:description"
+    content="2 दिसम्बर 1991 से 35 वर्षों का पावन साथ — नरवाना एवं जींद।"
+  />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/favicon.svg" />
+
+  <!-- Hindi Typography: Noto Serif Devanagari + Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Minimalistic Ambient Background Slideshow -->
+  <div class="ambient-slideshow" id="ambientSlideshow" aria-hidden="true">
+    <div class="ambient-slide is-active" id="ambientSlideA"></div>
+    <div class="ambient-slide" id="ambientSlideB"></div>
+    <div class="ambient-scrim"></div>
+  </div>
+
+  <!-- Scroll Progress Line -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- Global Celebratory Sparks Overlay -->
+  <canvas class="sparks-overlay" id="sparksOverlay" aria-hidden="true"></canvas>
+
+  <!-- Floating Treasure Discovery Progress Pill -->
+  <button
+    type="button"
+    class="treasure-pill"
+    id="treasureStatusPill"
+    aria-label="ख़ज़ाने की प्रगति देखें"
+  >
+    <span class="treasure-pill-icon" aria-hidden="true">&#10022;</span>
+    <span id="treasureProgressText">ख़ज़ाने मिले: 0/7</span>
+  </button>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#main-gate" class="brand" aria-label="शाही दास्तान मुख्य द्वार">
+        <span class="brand-seal" aria-hidden="true">35</span>
+        <span class="brand-text">
+          <span class="brand-names">शाही दास्तान</span>
+          <span class="brand-sub">रवि और सुमन • 35 वर्ष</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="मुख्य नेविगेशन">
+        <a href="#main-gate">मुख्य द्वार</a>
+        <a href="#courtyard">परिवार का आँगन</a>
+        <a href="#archives">शाही निमंत्रण</a>
+        <a href="#gallery">यादों की गैलरी</a>
+        <a href="#treasury">ख़ज़ाना कक्ष</a>
+        <a href="#music-palace">संगीत महल</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-share-mini" id="headerShareBtn" type="button" aria-label="यह वेबसाइट साझा करें">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>साझा करें</span>
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="मेनू खोलें"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile & In-App Browser Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="महल के कक्ष">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-title">शाही दास्तान</span>
+          <span class="drawer-subtitle">35वीं शाही सालगिरह</span>
+        </div>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="मेनू बंद करें">&times;</button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="#main-gate" class="mobile-nav-link"><span>मुख्य द्वार</span></a>
+        <a href="#courtyard" class="mobile-nav-link"><span>परिवार का आँगन</span></a>
+        <a href="#archives" class="mobile-nav-link"><span>शाही दस्तावेज़ कक्ष</span></a>
+        <a href="#gallery" class="mobile-nav-link"><span>यादों की गैलरी</span></a>
+        <a href="#treasury" class="mobile-nav-link"><span>ख़ज़ाना कक्ष</span></a>
+        <a href="#music-palace" class="mobile-nav-link"><span>संगीत महल</span></a>
+      </nav>
+      <div class="drawer-footer">
+        <p>श्री रवि भूषण गर्ग एवं श्रीमती सुमन गर्ग</p>
+        <span>2 दिसम्बर 1991 – 2 दिसम्बर 2026 • नरवाना व जींद</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         1. मुख्य द्वार
+         ==================================================================== -->
+    <section class="hero palace-section" id="main-gate">
+      <!-- Minimalistic Connected Groom (Left) & Bride (Right) Background Slideshow -->
+      <div class="hero-duo-slideshow" id="heroDuoSlideshow" aria-hidden="true">
+        <div class="hero-duo-half hero-duo-groom">
+          <div class="hero-duo-layer is-active" id="groomSlideA"></div>
+          <div class="hero-duo-layer" id="groomSlideB"></div>
+        </div>
+        <div class="hero-duo-half hero-duo-bride">
+          <div class="hero-duo-layer is-active" id="brideSlideA"></div>
+          <div class="hero-duo-layer" id="brideSlideB"></div>
+        </div>
+        <div class="hero-duo-bridge">
+          <svg class="hero-duo-thread" viewBox="0 0 1200 420" preserveAspectRatio="none">
+            <path
+              d="M 180 265 Q 420 120, 600 205 T 1020 265"
+              fill="none"
+              stroke="url(#duoThreadGrad)"
+              stroke-width="1.3"
+              stroke-dasharray="4 6"
+            />
+            <defs>
+              <linearGradient id="duoThreadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(244,220,150,0)" />
+                <stop offset="30%" stop-color="rgba(244,220,150,0.42)" />
+                <stop offset="50%" stop-color="rgba(255,248,225,0.75)" />
+                <stop offset="70%" stop-color="rgba(240,162,142,0.42)" />
+                <stop offset="100%" stop-color="rgba(240,162,142,0)" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="jaali-overlay" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <!-- Hanging Brass Lanterns -->
+      <div class="lantern-row">
+        <button
+          type="button"
+          class="palace-hotspot lantern-hotspot"
+          data-treasure-id="treasure-1"
+          aria-label="लटकती पीतल की लालटेन खोलें"
+          title="ख़ज़ाना खोजें"
+        >
+          <svg viewBox="0 0 60 110" class="lantern-svg" aria-hidden="true">
+            <line x1="30" y1="0" x2="30" y2="24" stroke="#e8c97b" stroke-width="1.6" />
+            <path d="M22 24h16l5 10H17l5-10z" fill="#c99e48" />
+            <path d="M18 34h24l-3 36H21l-3-36z" fill="rgba(247,230,183,0.14)" stroke="#e8c97b" stroke-width="1.4" />
+            <circle cx="30" cy="52" r="7" fill="rgba(247,200,104,0.65)" />
+            <path d="M21 70h18l-9 12-9-12z" fill="#c99e48" />
+          </svg>
+          <span class="hotspot-spark">✦</span>
+        </button>
+
+        <button
+          type="button"
+          class="palace-hotspot lantern-hotspot lantern-right"
+          data-treasure-id="treasure-2"
+          aria-label="झरोखा लालटेन खोलें"
+          title="ख़ज़ाना खोजें"
+        >
+          <svg viewBox="0 0 60 110" class="lantern-svg" aria-hidden="true">
+            <line x1="30" y1="0" x2="30" y2="30" stroke="#e8c97b" stroke-width="1.6" />
+            <path d="M22 30h16l5 10H17l5-10z" fill="#c99e48" />
+            <path d="M18 40h24l-3 34H21l-3-34z" fill="rgba(247,230,183,0.14)" stroke="#e8c97b" stroke-width="1.4" />
+            <circle cx="30" cy="57" r="7" fill="rgba(232,146,124,0.7)" />
+            <path d="M21 74h18l-9 12-9-12z" fill="#c99e48" />
+          </svg>
+          <span class="hotspot-spark">✦</span>
+        </button>
+      </div>
+
+      <div class="container hero-content">
+        <div class="mehrab-frame reveal-hero">
+          <div class="mehrab-arch-top" aria-hidden="true">
+            <svg viewBox="0 0 760 96" preserveAspectRatio="none">
+              <path
+                d="M10 95 C10 55, 85 45, 140 50 C205 56, 260 22, 320 18 C345 16, 368 6, 380 2 C392 6, 415 16, 440 18 C500 22, 555 56, 620 50 C675 45, 750 55, 750 95"
+                fill="none"
+                stroke="url(#archGold)"
+                stroke-width="2"
+              />
+              <path
+                d="M30 95 C30 62, 95 53, 148 58 C210 64, 265 32, 325 28 C348 26, 368 17, 380 12 C392 17, 412 26, 435 28 C495 32, 550 64, 612 58 C665 53, 730 62, 730 95"
+                fill="none"
+                stroke="rgba(232,201,123,0.38)"
+                stroke-width="1"
+              />
+              <defs>
+                <linearGradient id="archGold" x1="0" y1="0" x2="760" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="rgba(232,201,123,0.2)" />
+                  <stop offset="50%" stop-color="#f7e6b7" />
+                  <stop offset="100%" stop-color="rgba(232,201,123,0.2)" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="palace-identity-tag">
+            <span>मुख्य द्वार • आपका स्वागत है</span>
+          </div>
+
+          <h2 class="hero-hindi-banner">35 साल का प्यारा साथ — हमारी कहानी</h2>
+
+          <div class="hero-crest-row">
+            <span class="crest-wing" aria-hidden="true"></span>
+            <div class="crest-mandala-wrap">
+              <svg class="crest-mandala-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(247,230,183,0.55)" stroke-width="1.2" stroke-dasharray="4 4" />
+                <path d="M60 6 L66 20 L60 28 L54 20 Z M60 114 L66 100 L60 92 L54 100 Z M6 60 L20 54 L28 60 L20 66 Z M114 60 L100 54 L92 60 L100 66 Z" fill="rgba(232,201,123,0.55)" />
+                <path d="M22 22 L34 28 L38 38 L28 34 Z M98 22 L86 28 L82 38 L92 34 Z M22 98 L34 92 L38 82 L28 86 Z M98 98 L86 92 L82 82 L92 86 Z" fill="rgba(236,155,135,0.6)" />
+              </svg>
+              <button
+                type="button"
+                class="crest-medallion crest-spark-btn"
+                id="heroSparkBtn"
+                aria-label="उत्सव की सुनहरी आतिशबाज़ी चलाएँ"
+                title="स्पर्श करें ✨"
+              >35</button>
+            </div>
+            <span class="crest-wing" aria-hidden="true"></span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="name-hi">रवि भूषण गर्ग</span>
+            <span class="name-amp">और</span>
+            <span class="name-hi">सुमन गर्ग</span>
+          </h1>
+
+          <div class="hero-date-ribbon">
+            <span>2 दिसम्बर 1991 – 2 दिसम्बर 2026</span>
+            <span class="ribbon-sep" aria-hidden="true">&bull;</span>
+            <span>नरवाना और जींद</span>
+          </div>
+
+          <p class="hero-subtitle-hi">
+            मेहनत, अपनापन और हज़ारों चेहरों की मुस्कान — जींद से नरवाना तक प्यार, भरोसे और खुशियों के
+            35 यादगार साल।
+          </p>
+
+          <div class="anniversary-live-banner" id="anniversaryBanner" aria-live="polite"></div>
+
+          <p class="palace-whisper">
+            ✦ इस पेज पर कुछ प्यारे सरप्राइज़ छिपे हैं... ढूँढकर देखिए! ✦
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#courtyard" class="btn btn-primary">
+              <span>हमारी कहानी देखें</span>
+            </a>
+            <a href="#archives" class="btn btn-secondary">
+              <span>शुरुआत का वो निमंत्रण</span>
+            </a>
+            <button type="button" class="btn btn-spark" id="celebrateSparkBtn">
+              <span>✨ जश्न की आतिशबाज़ी</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discreet Local Preview Trigger (auto-hides once real groom/bride photos are synced) -->
+      <div class="hero-duo-preview-bar" id="heroDuoPreviewBar" hidden>
+        <label class="hero-duo-preview-pill">
+          <input type="file" id="groomPreviewInput" multiple accept="image/*" hidden />
+          <span>दूल्हा प्रीव्यू (बाएँ)</span>
+        </label>
+        <span class="hero-duo-preview-sep" aria-hidden="true">&bull;</span>
+        <label class="hero-duo-preview-pill">
+          <input type="file" id="bridePreviewInput" multiple accept="image/*" hidden />
+          <span>दुल्हन प्रीव्यू (दाएँ)</span>
+        </label>
+      </div>
+
+      <!-- Scalloped Palace Wave Transition -->
+      <div class="palace-wave-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+          <path
+            d="M0 64 L0 36 Q75 0 150 36 T300 36 T450 36 T600 36 T750 36 T900 36 T1050 36 T1200 36 L1200 64 Z"
+            fill="#fffcf5"
+          />
+          <path
+            d="M0 36 Q75 0 150 36 T300 36 T450 36 T600 36 T750 36 T900 36 T1050 36 T1200 36"
+            fill="none"
+            stroke="#e5c267"
+            stroke-width="2"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- MILESTONES RIBBON -->
+    <section class="milestones" aria-label="सफ़र के खास पल">
+      <div class="container">
+        <div class="milestones-grid">
+          <div class="milestone-item reveal">
+            <div class="milestone-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="#c4963a" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M13 22c0-4 3-7 7-7s7 3 7 7" stroke="#c86752" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="12" r="2.2" fill="#c4963a"/></svg>
+            </div>
+            <div class="milestone-value"><span class="counter" data-target="35">0</span></div>
+            <div class="milestone-label">खुशहाल साल</div>
+            <div class="milestone-sub">2 दिसम्बर 1991 – 2026</div>
+          </div>
+          <div class="milestone-item reveal" data-delay="90">
+            <div class="milestone-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M8 30V18q6-8 12 0q6-8 12 0v12" stroke="#18254d" stroke-width="1.6" fill="rgba(196,150,58,0.14)"/><circle cx="20" cy="10" r="2.2" fill="#c86752"/></svg>
+            </div>
+            <div class="milestone-value"><span class="counter" data-target="2">0</span></div>
+            <div class="milestone-label">शहरों का रिश्ता</div>
+            <div class="milestone-sub">नरवाना और जींद</div>
+          </div>
+          <div class="milestone-item reveal" data-delay="180">
+            <div class="milestone-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M9 14c4-2 8-2 11 1 3-3 7-3 11-1v14c-4-2-8-2-11 1-3-3-7-3-11-1V14z" stroke="#c4963a" stroke-width="1.5" fill="rgba(24,37,77,0.08)"/><path d="M20 7l1.5 3 3 .5-2.2 2 .5 3-2.8-1.5-2.8 1.5.5-3-2.2-2 3-.5z" fill="#c86752"/></svg>
+            </div>
+            <div class="milestone-value"><span class="counter" data-target="1000" data-suffix="+">0</span></div>
+            <div class="milestone-label">कामयाब विद्यार्थी</div>
+            <div class="milestone-sub">सुमन जी के पढ़ाए बच्चे</div>
+          </div>
+          <div class="milestone-item reveal" data-delay="270">
+            <div class="milestone-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M10 26l3-11 7 5 7-5 3 11H10z" stroke="#c4963a" stroke-width="1.6" fill="rgba(200,103,82,0.16)"/><circle cx="20" cy="11" r="2" fill="#c4963a"/></svg>
+            </div>
+            <div class="milestone-value infinite-symbol">&infin;</div>
+            <div class="milestone-label">ढेर सारा सम्मान</div>
+            <div class="milestone-sub">मेहनत और सच्चाई की कमाई</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. परिवार का आँगन
+         ==================================================================== -->
+    <section class="section courtyard-section" id="courtyard">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-identity">
+            <span>परिवार का आँगन</span>
+          </div>
+          <h2 class="section-title-hi">हमारी कहानी — मेहनत और समझदारी का साथ</h2>
+          <p class="section-lead-en">
+            सादगी, प्यार और अपनेपन की दो मजबूत नींव, जिन्होंने नरवाना में एक हँसता-खेलता परिवार बसाया।
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Ravi Bhushan Garg -->
+          <article class="pillar-card jharokha-card reveal">
+            <div class="pillar-header-row">
+              <span class="pillar-origin">नरवाना से</span>
+              <button
+                type="button"
+                class="palace-hotspot inline-hotspot"
+                data-treasure-id="treasure-5"
+                aria-label="सुनहरा मोर खोलें"
+              >
+                <span aria-hidden="true">&#10048;</span>
+                <span class="hotspot-tag">मोर राज़</span>
+              </button>
+            </div>
+
+            <div class="pillar-emblem" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none">
+                <circle cx="36" cy="36" r="33" stroke="#c69a3f" stroke-width="1.2" stroke-dasharray="3 3" />
+                <circle cx="36" cy="36" r="27" fill="#18254d" stroke="#e5c46e" stroke-width="1.4" />
+                <path d="M36 19v32M25 51h22M21 28h30" stroke="#f3dc9b" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M21 28l-5 10h10l-5-10zM51 28l-5 10h10l-5-10z" stroke="#f3dc9b" stroke-width="1.3" fill="rgba(243,220,155,0.2)" />
+              </svg>
+            </div>
+
+            <h3 class="pillar-name-hi">रवि भूषण गर्ग</h3>
+            <p class="pillar-name-en">आयकर (Income Tax) और जीएसटी (GST) सलाहकार</p>
+
+            <p class="pillar-bio-hi">
+              नरवाना के रहने वाले रवि जी ने अपनी मेहनत, लगन और सच्चाई से आयकर और जीएसटी सलाहकार के रूप
+              में खूब नाम और सम्मान कमाया है। लोग उन पर दिल से भरोसा करते हैं — काम चाहे जितना भी बड़ा हो,
+              उनकी सादगी और मदद करने का जज़्बा हमेशा सबसे आगे रहता है।
+            </p>
+          </article>
+
+          <!-- Suman Garg -->
+          <article class="pillar-card jharokha-card coral-trim reveal" data-delay="140">
+            <div class="pillar-header-row">
+              <span class="pillar-origin coral-tag">मायका जींद • घर नरवाना</span>
+              <button
+                type="button"
+                class="palace-hotspot inline-hotspot"
+                data-treasure-id="treasure-3"
+                aria-label="ज्ञान का दीप खोलें"
+              >
+                <span aria-hidden="true">&#10022;</span>
+                <span class="hotspot-tag">ज्ञान दीप</span>
+              </button>
+            </div>
+
+            <div class="pillar-emblem" aria-hidden="true">
+              <svg viewBox="0 0 72 72" fill="none">
+                <circle cx="36" cy="36" r="33" stroke="#c86d58" stroke-width="1.2" stroke-dasharray="3 3" />
+                <circle cx="36" cy="36" r="27" fill="#18254d" stroke="#e5c46e" stroke-width="1.4" />
+                <path d="M21 30c5-3 10-3 15 1 5-4 10-4 15-1v18c-5-3-10-3-15 1-5-4-10-4-15-1V30z" stroke="#f3dc9b" stroke-width="1.5" fill="rgba(236,155,135,0.2)" />
+                <path d="M36 31v18" stroke="#f3dc9b" stroke-width="1.3" />
+                <path d="M36 17c2.4 3 3.2 5 1.6 7a2.4 2.4 0 0 1-3.2 0c-1.6-2-.8-4 1.6-7z" fill="#ec9b87" stroke="#fbf0cf" stroke-width="1" />
+              </svg>
+            </div>
+
+            <h3 class="pillar-name-hi">सुमन गर्ग</h3>
+            <p class="pillar-name-en">प्यारी मम्मी, तेज़ दिमाग़ और हज़ारों बच्चों की गुरु</p>
+
+            <p class="pillar-bio-hi">
+              जींद से आईं सुमन जी जितनी तेज़ और समझदार हैं, उतनी ही अपनापन रखने वाली भी। घर-परिवार को
+              प्यार से सँभालने के साथ-साथ उन्होंने अपनी पढ़ाई और सिखाने के हुनर से 1,000 से भी ज़्यादा
+              विद्यार्थियों को पढ़ाकर कामयाब बनाया है।
+            </p>
+          </article>
+        </div>
+
+        <!-- Jind to Narwana Royal Arch Bridge -->
+        <div class="route-card reveal">
+          <div class="route-visual">
+            <div class="city-node">
+              <span class="city-pin coral-pin"></span>
+              <span class="city-tag">सुमन जी का मायका</span>
+              <h4>जींद</h4>
+              <p>जहाँ से प्यार और सीख की शुरुआत हुई</p>
+            </div>
+
+            <div class="route-bridge">
+              <svg class="route-svg" viewBox="0 0 320 74" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 16 58 Q 160 6 304 58" fill="none" stroke="rgba(232,201,123,0.3)" stroke-width="2" stroke-dasharray="5 5" />
+                <path class="route-path-glow" d="M 16 58 Q 160 6 304 58" fill="none" stroke="url(#royalArcGrad)" stroke-width="2.5" />
+                <defs>
+                  <linearGradient id="royalArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#e8927c" />
+                    <stop offset="50%" stop-color="#f7e6b7" />
+                    <stop offset="100%" stop-color="#69c4b0" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="route-badge">2 दिसम्बर 1991 – 2026</span>
+            </div>
+
+            <div class="city-node">
+              <span class="city-pin emerald-pin"></span>
+              <span class="city-tag">रवि जी का शहर व दोनों का घर</span>
+              <h4>नरवाना</h4>
+              <p>जहाँ 35 सालों का हँसता-खेलता संसार बसा</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8-Chapter Chronological Conversational Hindi Timeline -->
+        <div class="timeline">
+          <div class="timeline-line" aria-hidden="true"></div>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true">1</div>
+            <div class="timeline-card">
+              <span class="timeline-chapter">अध्याय 1 • 2 दिसम्बर 1991</span>
+              <h3>दो परिवारों का प्यारा मिलन</h3>
+              <p>
+                2 दिसम्बर 1991 को नरवाना और जींद के दो परिवार एक रिश्ते में जुड़े — और यहीं से शुरू हुआ
+                35 सालों का प्यार, भरोसा और साथ।
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="60">
+            <div class="timeline-marker" aria-hidden="true">2</div>
+            <div class="timeline-card">
+              <span class="timeline-chapter">अध्याय 2 • 3 फरवरी 1994</span>
+              <h3>पहले बेटे का आगमन — रजत रवि गर्ग</h3>
+              <p>
+                3 फरवरी 1994 को पहले बेटे <strong>रजत रवि गर्ग</strong> के जन्म के साथ घर-आँगन में
+                पहली किलकारी गूँजी और मम्मी-पापा की दुनिया और भी खूबसूरत हो गई।
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="110">
+            <div class="timeline-marker" aria-hidden="true">3</div>
+            <div class="timeline-card">
+              <span class="timeline-chapter">अध्याय 3 • मेहनत और पढ़ाई की चमक</span>
+              <h3>काम में इज़्ज़त, पढ़ाई में मिसाल</h3>
+              <p>
+                आयकर व जीएसटी सलाहकार के तौर पर रवि जी ने अपनी मेहनत से हर जगह भरोसा और नाम कमाया, वहीं
+                सुमन जी ने अपने ज्ञान से हज़ारों बच्चों को पढ़ाकर आगे बढ़ाया।
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="160">
+            <div class="timeline-marker" aria-hidden="true">4</div>
+            <div class="timeline-card">
+              <span class="timeline-chapter">अध्याय 4 • 10 अप्रैल 2002</span>
+              <h3>दूसरे बेटे का जन्म</h3>
+              <p>
+                10 अप्रैल 2002 को दूसरे बेटे के आने से घर की रौनक दोगुनी हो गई — अब आँगन में दोनों भाइयों
+                की हँसी और मस्ती गूँजने लगी।
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="210">
+            <div class="timeline-marker" aria-hidden="true">5</div>
+            <div class="timeline-card">
+              <span class="timeline-chapter">अध्याय 5 • बढ़ता हुआ खुशहाल परिवार</span>
+              <h3>भतीजे-भतीजियों की शादियाँ और नन्हे बच्चे</h3>
+              <p>
+                परिवार में भतीजे-भतीजियों और भांजे-भांजियों की धूमधाम से शादियाँ हुईं और उनके प्यारे
+                नन्हे बच्चों के आने से पूरा परिवार और भी खुशहाल हो गया।
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="260">
+            <div class="timeline-marker" aria-hidden="true">6</div>
+            <div class="timeline-card">
+              <span class="timeline-chapter">अध्याय 6 • नया आशियाना</span>
+              <h3>सपनों का नया फ्लैट खरीदा</h3>
+              <p>
+                सालों की मेहनत और बरकत से परिवार ने अपना नया फ्लैट खरीदा — खुशियों, आराम और आने वाले
+                खूबसूरत पलों का एक नया घरौंदा।
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="310">
+            <div class="timeline-marker" aria-hidden="true">7</div>
+            <div class="timeline-card">
+              <span class="timeline-chapter">अध्याय 7 • 17 मई 2025</span>
+              <h3>रजत और स्वाति का शुभ विवाह</h3>
+              <p>
+                17 मई 2025 को बड़े बेटे <strong>रजत रवि गर्ग</strong> और <strong>स्वाति</strong> की
+                शादी के साथ घर में ढोल-नगाड़ों, मिठाइयों और एक नए प्यारे रिश्ते का जश्न मना।
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="360">
+            <div class="timeline-marker" aria-hidden="true">8</div>
+            <div class="timeline-card">
+              <span class="timeline-chapter">अध्याय 8 • 2 दिसम्बर 2026</span>
+              <h3>नरवाना में 35 सालों का जश्न</h3>
+              <p>
+                आज पूरा परिवार — दोनों बेटे, बहू स्वाति, भतीजे-भतीजियाँ और नन्हे बच्चे — सब मिलकर
+                नरवाना में आपके 35 साल के इस प्यारे सफ़र का जश्न मना रहे हैं!
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Golden Doors Quick Navigation -->
+        <div class="golden-doors reveal" aria-label="महल के मुख्य द्वार">
+          <a href="#archives" class="golden-door-btn">
+            <span class="door-arch" aria-hidden="true"></span>
+            <span>शाही दस्तावेज़ कक्ष</span>
+            <small>1991 का मूल निमंत्रण</small>
+          </a>
+          <a href="#treasury" class="golden-door-btn">
+            <span class="door-arch" aria-hidden="true"></span>
+            <span>ख़ज़ाना कक्ष</span>
+            <small>सरप्राइज़ और खेल</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. शाही दस्तावेज़ कक्ष — शुरुआत का वो निमंत्रण
+         ==================================================================== -->
+    <section class="section archives-section" id="archives">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-identity">
+            <span>शाही दस्तावेज़ कक्ष</span>
+          </div>
+          <h2 class="section-title-hi">शुरुआत का वो निमंत्रण</h2>
+          <p class="section-lead-en">
+            2 दिसम्बर 1991 का मूल विवाह निमंत्रण पत्र देखने के लिए सुनहरी मोम की मुहर पर स्पर्श करें।
+          </p>
+        </div>
+
+        <div class="envelope-stage reveal">
+          <div class="toran-garland" aria-hidden="true">
+            <svg viewBox="0 0 420 44" fill="none">
+              <path d="M10 8 Q110 38 210 10 Q310 38 410 8" stroke="#e5c46e" stroke-width="1.5" fill="none" />
+              <circle cx="60" cy="21" r="4.5" fill="#ec9b87" />
+              <circle cx="110" cy="25" r="5" fill="#f3dc9b" />
+              <circle cx="160" cy="21" r="4.5" fill="#ec9b87" />
+              <circle cx="210" cy="11" r="6" fill="#f3dc9b" />
+              <circle cx="260" cy="21" r="4.5" fill="#ec9b87" />
+              <circle cx="310" cy="25" r="5" fill="#f3dc9b" />
+              <circle cx="360" cy="21" r="4.5" fill="#ec9b87" />
+            </svg>
+          </div>
+          <div class="royal-envelope" id="royalEnvelope">
+            <div class="envelope-diyas" aria-hidden="true">
+              <span class="mini-diya-glow">🪔</span>
+              <span class="mini-diya-glow">🪔</span>
+            </div>
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <div class="envelope-body" aria-hidden="true">
+              <div class="envelope-border"></div>
+              <p class="envelope-monogram">रवि और सुमन • 2 दिसम्बर 1991</p>
+            </div>
+
+            <button
+              type="button"
+              class="wax-seal-btn"
+              id="waxSealBtn"
+              aria-expanded="false"
+              aria-controls="weddingCardReveal"
+              aria-label="मोम की मुहर खोलकर 1991 का मूल निमंत्रण पत्र देखें"
+            >
+              <span class="wax-seal-ring">
+                <span class="wax-seal-text">35<br /><small>1991</small></span>
+              </span>
+              <span class="seal-cta-hint">मुहर पर स्पर्श करें</span>
+            </button>
+
+            <div class="wedding-card-reveal" id="weddingCardReveal" hidden>
+              <div class="wedding-card-frame" id="weddingCardFrame"></div>
+              <p class="beginning-quote" id="beginningQuote">यहीं से इस खूबसूरत सफ़र की शुरुआत हुई थी।</p>
+
+              <div class="card-action-row">
+                <button type="button" class="btn btn-primary" id="zoomCardBtn">
+                  <span>पूर्ण स्क्रीन व ज़ूम देखें</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="readTranscriptionBtn">
+                  <span>निमंत्रण पाठ पढ़ें</span>
+                </button>
+                <button
+                  type="button"
+                  class="palace-hotspot inline-hotspot"
+                  data-treasure-id="treasure-4"
+                  aria-label="1991 की शाही मुहर का राज़"
+                >
+                  <span aria-hidden="true">&#9884;</span>
+                  <span class="hotspot-tag">मुहर का राज़</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. यादों की गैलरी
+         ==================================================================== -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-identity">
+            <span>यादों की गैलरी</span>
+          </div>
+          <h2 class="section-title-hi">एक रिश्ता, हज़ार यादें</h2>
+          <p class="section-lead-en">
+            किसी भी झरोखे पर स्पर्श करके उसे बड़ा देखें और उससे जुड़ी याद पढ़ें।
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+
+      <!-- Continuous Running Memory Collage (100+ Photos Mosaic) -->
+      <div class="collage-showcase reveal" id="collageShowcase" aria-label="यादों का चलता हुआ कोलाज">
+        <div class="container">
+          <div class="collage-header">
+            <div class="collage-title-group">
+              <span class="collage-eyebrow">यादों की चलती झलकियाँ</span>
+              <h3 class="collage-heading">हर पल की तस्वीर — चलता कोलाज</h3>
+            </div>
+            <div class="collage-controls">
+              <span class="collage-count-pill" id="collageCountBadge">0 तस्वीरें</span>
+              <button type="button" class="collage-ctrl-btn" id="collageToggleBtn" aria-pressed="false">
+                <span class="ctrl-dot" aria-hidden="true"></span>
+                <span id="collageToggleLabel">रोकें</span>
+              </button>
+              <button type="button" class="collage-ctrl-btn collage-ctrl-accent" id="collageAllBtn">
+                <span>सभी एक साथ देखें</span>
+              </button>
+              <label class="collage-ctrl-btn collage-preview-btn" id="localPreviewLabel" hidden>
+                <input type="file" id="localPreviewInput" multiple accept="image/*" hidden />
+                <span>अपनी तस्वीरें प्रीव्यू करें</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="collage-stage" id="collageStage">
+          <div class="collage-lane" data-direction="left" id="collageLane0"></div>
+          <div class="collage-lane" data-direction="right" id="collageLane1"></div>
+          <div class="collage-lane" data-direction="left" id="collageLane2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. ख़ज़ाना कक्ष
+         ==================================================================== -->
+    <section class="section treasury-section" id="treasury">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-identity">
+            <span>ख़ज़ाना कक्ष</span>
+          </div>
+          <h2 class="section-title-hi">यादों का ख़ज़ाना और एक छोटा सा सरप्राइज़</h2>
+          <p class="section-lead-en">
+            महल के कुछ अनोखे और मनोरंजक अनुभव — अपनी पसंद के अनुसार किसी भी गतिविधि को आज़माएँ।
+          </p>
+        </div>
+
+        <div class="treasury-discovery-bar reveal">
+          <div class="discovery-lead-wrap">
+            <div class="treasure-chest-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 48" fill="none">
+                <path d="M8 20 Q28 8 48 20 L48 40 L8 40 Z" fill="rgba(244,220,150,0.16)" stroke="#f3dc9b" stroke-width="1.8"/>
+                <line x1="8" y1="24" x2="48" y2="24" stroke="#e5c267" stroke-width="1.6"/>
+                <circle cx="28" cy="24" r="3.5" fill="#ec9b87" stroke="#fdf2d2" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="discovery-copy">
+              <strong>महल में कुछ राज़ छिपे हैं... खोजकर देखिए!</strong>
+              <span id="treasuryCounterInline">महल में खोजे गए ख़ज़ाने: 0/7</span>
+            </div>
+          </div>
+          <div class="discovery-actions">
+            <button
+              type="button"
+              class="palace-hotspot inline-hotspot"
+              data-treasure-id="treasure-6"
+              aria-label="शाही कलश खोलें"
+            >
+              <span aria-hidden="true">&#10023;</span>
+              <span class="hotspot-tag">शाही कलश</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="openTreasureLogBtn">
+              <span>ख़ज़ाने देखें</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="treasury-tabs" role="tablist" aria-label="ख़ज़ाना कक्ष की गतिविधियाँ">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="panel-quiz">
+            <span>रिश्ते की प्रश्नोत्तरी</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="panel-pouch">
+            <span>यादों की पोटली</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="panel-diya">
+            <span>शाही दीया</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="panel-match">
+            <span>यादों का मिलान</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="panel-year">
+            <span>साल पहचानिए</span>
+          </button>
+        </div>
+
+        <div class="treasury-panels">
+          <!-- Couple Quiz -->
+          <div class="tab-panel active" id="panel-quiz" role="tabpanel">
+            <div class="royal-panel-card">
+              <div class="panel-head">
+                <h3>35 साल का मज़ेदार इम्तिहान</h3>
+                <span class="panel-step" id="quizStepLabel">सवाल 1 / 4</span>
+              </div>
+              <div id="quizContainer"></div>
+            </div>
+          </div>
+
+          <!-- Random Memory Pouch -->
+          <div class="tab-panel" id="panel-pouch" role="tabpanel" hidden>
+            <div class="royal-panel-card center-panel">
+              <div class="pouch-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="96" height="96">
+                  <path d="M44 26c6-8 26-8 32 0l-6 14H50l-6-14z" fill="#9e3c43" stroke="#e8c97b" stroke-width="2" />
+                  <path d="M48 40h24c20 14 26 42 14 58-8 10-44 10-52 0-12-16-6-44 14-58z" fill="#6f1d28" stroke="#e8c97b" stroke-width="2" />
+                  <path d="M44 40h32" stroke="#f7e6b7" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="60" cy="68" r="10" fill="none" stroke="#e8c97b" stroke-width="1.5" stroke-dasharray="2 2" />
+                </svg>
+              </div>
+              <h3>कशीदाकारी की हुई यादों की पोटली</h3>
+              <p class="muted-en">इस शाही पोटली से जीवन की एक प्यारी याद या पड़ाव निकालने के लिए नीचे दबाएँ।</p>
+              <button type="button" class="btn btn-primary" id="openMemoryPouchBtn">
+                <span>एक याद खोलें</span>
+              </button>
+              <div class="memory-reveal-box" id="memoryRevealBox" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Royal Blessing Diya -->
+          <div class="tab-panel" id="panel-diya" role="tabpanel" hidden>
+            <div class="royal-panel-card center-panel">
+              <h3>शाही दीया — मंगल आशीर्वाद</h3>
+              <p class="muted-en">पीतल के इस पावन दीये को स्पर्श करके ज्योति प्रज्वलित करें और एक शुभकामना प्राप्त करें।</p>
+              <button type="button" class="diya-btn" id="diyaBtn" aria-label="शाही दीया जलाएँ">
+                <span class="diya-flame" id="diyaFlame" aria-hidden="true"></span>
+                <svg viewBox="0 0 140 80" class="diya-svg" aria-hidden="true">
+                  <path d="M20 34 Q70 76 120 34 Q95 44 70 44 Q45 44 20 34 Z" fill="url(#brassGrad)" stroke="#f7e6b7" stroke-width="1.6" />
+                  <ellipse cx="70" cy="34" rx="48" ry="8" fill="#4f3312" stroke="#e8c97b" stroke-width="1.4" />
+                  <path d="M52 62h36l6 10H46l6-10z" fill="#9c7328" />
+                  <defs>
+                    <linearGradient id="brassGrad" x1="0" y1="0" x2="140" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#8b621a" />
+                      <stop offset="50%" stop-color="#f2d68d" />
+                      <stop offset="100%" stop-color="#8b621a" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="diya-prompt">दीया स्पर्श करें</span>
+              </button>
+              <div class="blessing-box" id="blessingBox" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Memory Matching Game -->
+          <div class="tab-panel" id="panel-match" role="tabpanel" hidden>
+            <div class="royal-panel-card">
+              <div class="panel-head">
+                <h3>शाही प्रतीकों का मिलान</h3>
+                <div class="match-stats">
+                  <span id="matchMoves">चालें: 0</span>
+                  <button type="button" class="btn btn-secondary btn-xs" id="resetMatchBtn">फिर से खेलें</button>
+                </div>
+              </div>
+              <div class="match-grid" id="matchGrid"></div>
+              <p class="match-status" id="matchStatus" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Guess the Year -->
+          <div class="tab-panel" id="panel-year" role="tabpanel" hidden>
+            <div class="royal-panel-card center-panel">
+              <h3>तस्वीर देखकर साल पहचानिए</h3>
+              <div class="guess-year-frame" id="guessYearFrame"></div>
+              <p class="guess-prompt-hi" id="guessPromptHi"></p>
+              <div class="guess-options" id="guessOptions"></div>
+              <div class="guess-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="guessHintBtn">
+                  <span>संकेत देखें</span>
+                </button>
+              </div>
+              <div class="guess-feedback" id="guessFeedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. संगीत महल
+         ==================================================================== -->
+    <section class="section music-section" id="music-palace">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-identity">
+            <span>संगीत महल</span>
+          </div>
+          <h2 class="section-title-hi">प्यारी धुनों की महफ़िल</h2>
+          <p class="section-lead-en">
+            जब मन करे, प्ले दबाकर सुकून भरी धुन सुनें — यह पूरी तरह आपकी पसंद से चलता है।
+          </p>
+        </div>
+
+        <div class="gramophone-card reveal">
+          <div class="gramophone-visual" id="gramophoneVisual">
+            <span class="sound-halo" aria-hidden="true"></span>
+            <span class="music-note note-1" aria-hidden="true">&#9834;</span>
+            <span class="music-note note-2" aria-hidden="true">&#9835;</span>
+            <span class="music-note note-3" aria-hidden="true">&#9833;</span>
+            <svg viewBox="0 0 180 180" class="gramophone-svg" aria-hidden="true">
+              <rect x="26" y="122" width="128" height="36" rx="6" fill="#4f2d18" stroke="#e8c97b" stroke-width="1.8" />
+              <rect x="36" y="130" width="108" height="20" rx="3" fill="none" stroke="rgba(232,201,123,0.4)" stroke-width="1" />
+              <g class="vinyl-disc" id="vinylDisc">
+                <ellipse cx="90" cy="118" rx="46" ry="10" fill="#11131d" stroke="#e8c97b" stroke-width="1.2" />
+                <ellipse cx="90" cy="118" rx="14" ry="3.5" fill="#9e3c43" />
+              </g>
+              <path d="M126 118 L138 78 L98 48" fill="none" stroke="#e8c97b" stroke-width="3" stroke-linecap="round" />
+              <path d="M102 48 C76 18, 38 24, 34 54 C30 82, 72 88, 96 58 Z" fill="url(#brassHorn)" stroke="#f7e6b7" stroke-width="1.6" />
+              <defs>
+                <linearGradient id="brassHorn" x1="34" y1="24" x2="102" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f7e6b7" />
+                  <stop offset="55%" stop-color="#c99e48" />
+                  <stop offset="100%" stop-color="#7c5616" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="gramophone-controls">
+            <span class="now-playing-tag" id="musicStateLabel">विराम • बजाने के लिए तैयार</span>
+            <h3 class="track-title-hi" id="trackTitleHi"></h3>
+            <p class="track-artist" id="trackArtist"></p>
+
+            <div class="player-btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="prevTrackBtn" aria-label="पिछला गीत">&laquo; पिछला</button>
+              <button type="button" class="btn btn-primary" id="playPauseBtn">
+                <span id="playPauseLabel">धुन बजाएँ</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="nextTrackBtn" aria-label="अगला गीत">अगला &raquo;</button>
+            </div>
+
+            <div class="playlist-list" id="playlistList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-lotus-divider" aria-hidden="true">
+        <svg viewBox="0 0 220 38" fill="none">
+          <line x1="10" y1="20" x2="84" y2="20" stroke="rgba(244,220,150,0.4)" stroke-width="1.2"/>
+          <path d="M110 6 Q118 18 110 28 Q102 18 110 6 Z" fill="#ec9b87" stroke="#fdf2d2" stroke-width="1"/>
+          <path d="M96 14 Q108 18 110 28 Q98 26 96 14 Z M124 14 Q112 18 110 28 Q122 26 124 14 Z" fill="rgba(244,220,150,0.45)" stroke="#f3dc9b" stroke-width="1"/>
+          <line x1="136" y1="20" x2="210" y2="20" stroke="rgba(244,220,150,0.4)" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="footer-ornaments-row">
+        <button
+          type="button"
+          class="palace-hotspot inline-hotspot"
+          data-treasure-id="treasure-7"
+          aria-label="आँगन का सितारा खोलें"
+        >
+          <span aria-hidden="true">&#10022;</span>
+          <span class="hotspot-tag">सितारा</span>
+        </button>
+
+        <button
+          type="button"
+          class="secret-peacock-trigger"
+          id="secretMessageTrigger"
+          aria-label="दिल से निकली कुछ अनकही बातें खोलें"
+        >
+          <span class="secret-feather" aria-hidden="true">&#10086;</span>
+          <span>दिल से कुछ अनकही बातें...</span>
+        </button>
+      </div>
+
+      <h2 class="footer-names">रवि भूषण गर्ग और सुमन गर्ग</h2>
+      <p class="footer-place">2 दिसम्बर 1991 – 2 दिसम्बर 2026 &bull; नरवाना और जींद</p>
+      <p class="footer-quote">
+        “35 सालों का यह प्यारा सफ़र — मेहनत, अपनापन और ढेर सारे रिश्तों की खूबसूरत कहानी।”
+      </p>
+
+      <button type="button" class="btn btn-outline-light" id="footerShareBtn">
+        <span>सबके साथ शेयर करें</span>
+      </button>
+
+      <div class="footer-bottom">
+        <span>शाही दास्तान • 35वीं सालगिरह</span>
+        <span>&bull;</span>
+        <span>नरवाना, हरियाणा</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UNIVERSAL ZOOMABLE MODAL / LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-toolbar">
+        <div class="zoom-controls" id="zoomControls" hidden>
+          <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="छोटा करें">&minus;</button>
+          <button type="button" class="zoom-btn" id="zoomResetBtn" aria-label="मूल आकार">100%</button>
+          <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="बड़ा करें">+</button>
+        </div>
+        <div class="lightbox-nav-controls" id="lightboxNavControls" hidden>
+          <button type="button" class="zoom-btn" id="lightboxPrevBtn" aria-label="पिछली तस्वीर">&lsaquo;</button>
+          <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+          <button type="button" class="zoom-btn" id="lightboxNextBtn" aria-label="अगली तस्वीर">&rsaquo;</button>
+        </div>
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="बंद करें">&times;</button>
+      </div>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-body">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL 100-PHOTO COLLAGE GRID MODAL -->
+  <div class="collage-modal" id="collageGridModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="collageModalTitle">
+    <div class="collage-modal-backdrop" id="collageModalBackdrop"></div>
+    <div class="collage-modal-dialog">
+      <div class="collage-modal-header">
+        <div>
+          <span class="collage-modal-eyebrow">यादों का पूरा एल्बम</span>
+          <h3 id="collageModalTitle">सभी यादगार तस्वीरें</h3>
+        </div>
+        <button class="lightbox-close" id="collageModalClose" type="button" aria-label="एल्बम बंद करें">&times;</button>
+      </div>
+      <div class="collage-modal-grid" id="collageModalGrid"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./photos-manifest.js" defer></script>
+  <script src="./config.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>
