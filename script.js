@@ -676,7 +676,7 @@
     return cardImages.map(function (card, idx) {
       return {
         allowZoom: true,
-        title: 'शुरुआत का वो निमंत्रण (2 दिसम्बर 1991) • ' + card.label,
+        title: 'शुरुआत का वो निमंत्रण (2 दिसम्बर 1991)',
         caption: wc.captionLine || 'यहीं से इस खूबसूरत सफ़र की शुरुआत हुई थी।',
         buildMedia: function () {
           const img = document.createElement('img');
@@ -712,12 +712,7 @@
         img.src = card.src;
         img.alt = card.alt;
 
-        const lbl = document.createElement('span');
-        lbl.className = 'wedding-card-item-label';
-        lbl.textContent = card.label;
-
         btn.appendChild(img);
-        btn.appendChild(lbl);
         btn.addEventListener('click', function () {
           openModal({ items: lbItems, index: idx });
         });
@@ -1533,7 +1528,7 @@
 
     const droneFilter = ctx.createBiquadFilter();
     droneFilter.type = 'lowpass';
-    droneFilter.frequency.value = 460;
+    droneFilter.frequency.value = 480;
     droneFilter.connect(ambientMaster);
 
     droneFreqs.forEach(function (freq, i) {
@@ -1541,7 +1536,7 @@
       const gain = ctx.createGain();
       osc.type = i === 0 ? 'triangle' : 'sine';
       osc.frequency.value = freq;
-      gain.gain.value = i === 2 ? 0.012 : 0.018;
+      gain.gain.value = i === 2 ? 0.024 : 0.036;
       osc.connect(gain);
       gain.connect(droneFilter);
       osc.start();
@@ -1572,7 +1567,7 @@
     vibratoDepth.connect(fluteOsc.frequency);
 
     const overGain = ctx.createGain();
-    overGain.gain.value = 0.14;
+    overGain.gain.value = 0.16;
 
     fluteOsc.connect(fluteGain);
     fluteOver.connect(overGain);
@@ -1581,7 +1576,7 @@
 
     const dur = tempoSec * 1.45;
     fluteGain.gain.setValueAtTime(0.0001, now);
-    fluteGain.gain.linearRampToValueAtTime(0.095, now + 0.14);
+    fluteGain.gain.linearRampToValueAtTime(0.21, now + 0.14);
     fluteGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
     fluteOsc.start(now);
@@ -1598,7 +1593,7 @@
       pluck.type = 'triangle';
       pluck.frequency.value = freq * 2;
       pluckGain.gain.setValueAtTime(0.0001, now);
-      pluckGain.gain.linearRampToValueAtTime(0.048, now + 0.018);
+      pluckGain.gain.linearRampToValueAtTime(0.11, now + 0.018);
       pluckGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
       pluck.connect(pluckGain);
       pluckGain.connect(ambientMaster);
@@ -1621,7 +1616,7 @@
       const now = ctx.currentTime;
       ambientMaster.gain.cancelScheduledValues(now);
       ambientMaster.gain.setValueAtTime(0.0001, now);
-      ambientMaster.gain.linearRampToValueAtTime(0.18, now + 1.6);
+      ambientMaster.gain.linearRampToValueAtTime(0.44, now + 1.4);
 
       startTanpuraDrone(ctx, melody.drone);
 
@@ -1697,6 +1692,8 @@
       stopAmbientChime();
       audioEl.src = track.src;
       audioEl.play().then(function () {
+        isPlaying = true;
+        waitingForGesture = false;
         updatePlayerUI();
       }).catch(function () {
         isPlaying = false;
@@ -1706,14 +1703,16 @@
     } else {
       audioEl.pause();
       startAmbientChime().then(function (started) {
-        if (!started && !userPaused) {
+        if (started && !userPaused) {
+          isPlaying = true;
+          waitingForGesture = false;
+        } else if (!userPaused) {
           isPlaying = false;
           waitingForGesture = true;
         }
         updatePlayerUI();
       });
     }
-    updatePlayerUI();
   }
 
   function pauseMusic(byUser) {
@@ -1764,7 +1763,7 @@
     }
   });
 
-  // Autoplay by default + seamless unlock on first user interaction if browser blocks unmuted autoplay
+  // Autoplay by default + capture-phase unlock on first gesture anywhere on the page
   function handleFirstGestureUnlock(e) {
     if (userPaused || isPlaying) return;
     if (e.target && e.target.closest && e.target.closest('#floatingMusicBtn, #playPauseBtn')) return;
@@ -1773,8 +1772,9 @@
 
   if (autoPlayEnabled) {
     ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (evt) {
-      document.addEventListener(evt, handleFirstGestureUnlock, { passive: true });
+      document.addEventListener(evt, handleFirstGestureUnlock, { capture: true, passive: true });
     });
+    updatePlayerUI();
     playMusic();
   } else {
     updatePlayerUI();
@@ -2353,11 +2353,20 @@
     if (!layerEl) return;
     layerEl.replaceChildren();
     if (item && item.src) {
-      const img = document.createElement('img');
-      img.src = item.src;
-      img.alt = '';
-      img.decoding = 'async';
-      layerEl.appendChild(img);
+      const blurImg = document.createElement('img');
+      blurImg.className = 'hero-duo-bg-blur';
+      blurImg.src = item.src;
+      blurImg.alt = '';
+      blurImg.decoding = 'async';
+
+      const fgImg = document.createElement('img');
+      fgImg.className = 'hero-duo-fg-img';
+      fgImg.src = item.src;
+      fgImg.alt = '';
+      fgImg.decoding = 'async';
+
+      layerEl.appendChild(blurImg);
+      layerEl.appendChild(fgImg);
     } else {
       layerEl.appendChild(buildCoupleSilhouette(role, variantIdx || 0));
     }
